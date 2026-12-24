@@ -167,7 +167,11 @@
       section.dataset.ready = '1';
       var dataNode = section.querySelector('.gm-map-data'), features;
       try { features = dataNode ? JSON.parse(dataNode.textContent) : null; } catch (e) { features = null; }
-      if (Array.isArray(features)) { initialize(section, features, []); return; }
+      if (Array.isArray(features)) {
+        renderList(section, features, false);
+        initialize(section, features, []);
+        return;
+      }
       var source = document.createElement('script');
       source.src = section.dataset.locationsScriptUrl;
       source.onload = function () {
