@@ -1,0 +1,107 @@
+<?php
+/**
+ * Plugin Name: Stolpersteine Gouda Kaart
+ * Description: Kaart en adressenlijst voor de Stolpersteine in Gouda. Gebruik [stolpersteine_gouda].
+ * Version: 1.4.0
+ * License: GPL-2.0-or-later
+ */
+if (!defined('ABSPATH')) { exit; }
+function gm_stolpersteine_assets() {
+    $base = plugin_dir_url(__FILE__);
+    wp_enqueue_style('gm-leaflet', $base . 'vendor/leaflet/leaflet.css', array(), '1.9.4');
+    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.4.0');
+    wp_enqueue_script('gm-leaflet', $base . 'vendor/leaflet/leaflet.js', array(), '1.9.4', true);
+    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.4.0', true);
+}
+function gm_stolpersteine_page_assets() {
+    global $post;
+    if ($post && isset($post->post_content) && has_shortcode($post->post_content, 'stolpersteine_gouda')) {
+        gm_stolpersteine_assets();
+    }
+}
+add_action('wp_enqueue_scripts', 'gm_stolpersteine_page_assets');
+function gm_stolpersteine_map() {
+    gm_stolpersteine_assets();
+    $data = json_decode(file_get_contents(__DIR__ . '/locations.geojson'), true);
+    $pending = json_decode(file_get_contents(__DIR__ . '/pending.json'), true);
+    $features = $data['features'];
+    ob_start();
+    ?>
+    <section class="gm-stolpersteine">
+      <p>Kies een punt op de kaart voor de namen en levensgegevens. Hieronder staan alle adressen ook in een lijst.</p>
+      <div class="gm-map" aria-label="Kaart met Stolpersteine in Gouda"></div>
+      <p class="gm-map-note" hidden>De kaart kon niet worden geladen. Gebruik de adressenlijst hieronder.</p>
+      <script type="application/json" class="gm-map-data"><?php echo wp_json_encode($features, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
+      <h2>Adressen op de kaart</h2>
+      <div class="gm-addresses">
+      <?php gm_stolpersteine_grouped_list($features, false); ?>
+      </div>
+      <?php if ($pending) : ?>
+      <h2>Adressen waarvan de kaartpositie nog wordt gecontroleerd</h2>
+      <div class="gm-addresses">
+      <?php gm_stolpersteine_grouped_list($pending, true); ?>
+      </div>
+      <?php endif; ?>
+    </section>
+    <?php
+    return ob_get_clean();
+}
+function gm_stolpersteine_grouped_list($items, $pending) {
+    $groups = array();
+    foreach ($items as $index => $item) {
+        $p = $pending ? $item : $item['properties'];
+        $address = $pending ? $p['name'] : $p['name'];
+        if (preg_match('/^(.*?)(?:\s+(\d+\s*[a-zA-Z]?(?:[-/]\w+)?))$/u', $address, $m)) {
+            $street = trim($m[1]);
+        } else {
+            $street = $address;
+        }
+        $key = strtolower($street);
+        if (!isset($groups[$key])) { $groups[$key] = array('street' => $street, 'items' => array()); }
+        $groups[$key]['items'][] = array('index' => $index, 'data' => $p, 'pending' => $pending);
+    }
+    uasort($groups, function($a, $b) { return strnatcasecmp($a['street'], $b['street']); });
+    foreach ($groups as $group) {
+        if (count($group['items']) === 1) {
+            $entry = $group['items'][0];
+            $p = $entry['data'];
+            echo '<details class="gm-single"><summary>' . esc_html($p['name']) . ' (' . count($p['personen']) . ')</summary>';
+            if (!$entry['pending']) { echo '<button type="button" class="gm-show" data-index="' . (int)$entry['index'] . '">Toon op kaart</button>'; }
+            gm_stolpersteine_people($p['personen'], isset($p['route']) ? $p['route'] : '');
+            echo '</details>';
+            continue;
+        }
+        echo '<details class="gm-street"><summary>' . esc_html($group['street']) . ' (' . count($group['items']) . ')</summary>';
+        foreach ($group['items'] as $entry) {
+            $p = $entry['data'];
+            echo '<details class="gm-house"><summary>' . esc_html($entry['pending'] ? $p['name'] : $p['name']) . ' (' . count($p['personen']) . ')</summary>';
+            if (!$entry['pending']) {
+                echo '<button type="button" class="gm-show" data-index="' . (int)$entry['index'] . '">Toon op kaart</button>';
+                if (strpos($p['status'], 'Voorlopig') === 0) { echo '<p>Voorlopige kaartpositie, nabij nummer 12.</p>'; }
+                if (strpos($p['status'], 'Straatindicatie') !== false) { echo '<p>Kaartpunt bij benadering op straatniveau.</p>'; }
+            }
+            gm_stolpersteine_people($p['personen'], isset($p['route']) ? $p['route'] : '');
+            echo '</details>';
+        }
+        echo '</details>';
+    }
+}
+function gm_stolpersteine_people($people, $route) {
+    echo '<ul class="gm-people">';
+    foreach ($people as $p) {
+        echo '<li><div class="gm-person-row"><strong>' . esc_html($p['naam']) . '</strong>';
+        if (!empty($p['afbeelding'])) {
+            echo '<a class="gm-person-photo" href="' . esc_url($p['afbeeldingsbron']) . '" target="_blank" rel="noopener">';
+            echo '<img src="' . esc_url($p['afbeelding']) . '" alt="' . esc_attr($p['afbeelding_alt']) . '" loading="lazy">';
+            echo '<span>Foto op Wikimedia Commons</span></a>';
+        }
+        echo '</div>';
+        echo esc_html('Geboren ' . $p['geboortedatum'] . ' te ' . $p['geboren']) . '<br>';
+        echo esc_html('Overleden ' . $p['overleden'] . ' te ' . $p['plaats_overlijden']);
+        if (!empty($p['verhaal'])) { echo ' · <a href="' . esc_url($p['verhaal']) . '">Lees het verhaal</a>'; }
+        echo '</li>';
+    }
+    echo '</ul>';
+    if ($route) { echo '<p><a href="' . esc_url($route) . '">Bekijk de routepagina</a></p>'; }
+}
+add_shortcode('stolpersteine_gouda', 'gm_stolpersteine_map');
