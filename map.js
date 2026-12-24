@@ -137,17 +137,19 @@
       var dataNode = section.querySelector('.gm-map-data'), features;
       try { features = dataNode ? JSON.parse(dataNode.textContent) : null; } catch (e) { features = null; }
       if (Array.isArray(features)) { initialize(section, features, []); return; }
-      Promise.all([
-        fetch(section.dataset.locationsUrl).then(function (response) { if (!response.ok) throw new Error('Locaties niet bereikbaar'); return response.json(); }),
-        fetch(section.dataset.pendingUrl).then(function (response) { if (!response.ok) return []; return response.json(); }).catch(function () { return []; })
-      ]).then(function (results) {
-        if (!results[0] || !Array.isArray(results[0].features)) throw new Error('Ongeldig locatiebestand');
-        renderList(section, results[0].features, false);
-        initialize(section, results[0].features, Array.isArray(results[1]) ? results[1] : []);
-      }).catch(function () {
+      var source = document.createElement('script');
+      source.src = section.dataset.locationsScriptUrl;
+      source.onload = function () {
+        var data = window.gmStolpersteineData;
+        if (!data || !Array.isArray(data.features)) { source.onerror(); return; }
+        renderList(section, data.features, false);
+        initialize(section, data.features, []);
+      };
+      source.onerror = function () {
         var note = section.querySelector('.gm-data-error');
-        if (note) note.textContent = 'De gegevens konden niet worden geladen. Controleer of locations.geojson bereikbaar is.';
-      });
+        if (note) note.textContent = 'De gegevens konden niet worden geladen. Controleer of locations-data.js bereikbaar is.';
+      };
+      document.head.appendChild(source);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
