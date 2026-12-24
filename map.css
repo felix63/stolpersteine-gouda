@@ -5,16 +5,24 @@
 .gm-stolpersteine .gm-house {margin-left: 1rem; border-bottom: 0;}
 .gm-stolpersteine .gm-street > summary {font-size: 1rem;}
 .gm-stolpersteine .gm-house > summary {font-size: .9rem;}
-.gm-stolpersteine .gm-person-row {display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem;}
-.gm-stolpersteine .gm-person-photo {flex: 0 0 auto; text-align: center; font-size: .68rem;}
-.gm-stolpersteine .gm-person-photo img {display: block; width: 84px; height: 64px; object-fit: cover; margin: 0 auto .15rem;}
+.gm-stolpersteine .gm-person-row {display: block;}
+.gm-stolpersteine .gm-person-photo {float: right; display: block; margin-left: 15px; margin-bottom: 10px;}
+.gm-stolpersteine .gm-person-photo img {display: block; width: 84px; height: 64px; object-fit: cover; margin: 0;}
+.gm-stolpersteine .gm-image-source {float: right; clear: right; font-size: .68rem;}
+.gm-stolpersteine .gm-people {list-style: none; margin: 0; padding: 0;}
+.gm-stolpersteine .gm-people > li {list-style: none; position: relative; margin: .55rem 0 0; padding: .5rem 0 0;}
+.gm-stolpersteine .gm-people > li::before {content: ""; display: block; width: 70%; border-top: 1px solid #999; margin: 0 0 .45rem;}
+.gm-stolpersteine .gm-people > li::after {content: ""; display: block; clear: both;}
 .gm-stolpersteine .gm-addresses + h2 {margin-top: 2rem;}
 .gm-stolpersteine .gm-square-marker {background: none; border: 0;}
 .gm-stolpersteine .gm-square-marker span {display: block; width: 12px; height: 12px; margin: 1px; background: #d7ad47; border: 1px solid #222; box-sizing: border-box;}
-.gm-stolpersteine .gm-people img {display: block; width: 96px; height: auto; max-height: 96px; object-fit: cover; margin: .35rem 0;}
-.gm-stolpersteine .gm-people a span {font-size: .75rem;}
-.gm-stolpersteine .gm-popup img {display: block; width: 96px; max-height: 96px; object-fit: cover; margin: .35rem 0;}
+.gm-stolpersteine .gm-people img, .gm-stolpersteine .gm-popup img {width: 96px; height: auto; max-height: 96px; object-fit: cover;}
 .gm-stolpersteine .gm-people li, .gm-popup li {margin-bottom: .65rem;}
-.gm-popup ul {padding-left: 1.2em;}
+.gm-popup ul {list-style: none; padding: 0; margin: 0;}
+.gm-stolpersteine .gm-popup .gm-people > li {list-style: none;}
 .gm-popup h3 {margin: 0 0 .5em;}
+.gm-intro-rule {border: 0; border-top: 1px solid #fff; margin: .5rem 0 1rem;}
+.gm-landmark-marker {background: transparent; border: 0;}
+.gm-landmark-marker span {display: block; color: #d7ad47; font-size: 23px; line-height: 24px; text-shadow: -1px -1px #222, 1px -1px #222, -1px 1px #222, 1px 1px #222;}
+.gm-landmark-description {white-space: pre-line;}
 .gm-stolpersteine .gm-show {margin-top: .6rem; cursor: pointer;}
