@@ -2,16 +2,16 @@
 /**
  * Plugin Name: Stolpersteine Gouda Kaart
  * Description: Kaart en adressenlijst voor de Stolpersteine in Gouda. Gebruik [stolpersteine_gouda].
- * Version: 1.4.5
+ * Version: 1.4.6
  * License: GPL-2.0-or-later
  */
 if (!defined('ABSPATH')) { exit; }
 function gm_stolpersteine_assets() {
     $base = plugin_dir_url(__FILE__);
     wp_enqueue_style('gm-leaflet', $base . 'vendor/leaflet/leaflet.css', array(), '1.9.4');
-    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.4.5');
+    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.4.6');
     wp_enqueue_script('gm-leaflet', $base . 'vendor/leaflet/leaflet.js', array(), '1.9.4', true);
-    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.4.5', true);
+    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.4.6', true);
 }
 function gm_stolpersteine_page_assets() {
     global $post;
@@ -114,7 +114,9 @@ function gm_stolpersteine_grouped_list($items, $pending) {
             echo '</details>';
             continue;
         }
-        echo '<details class="gm-street"><summary>' . esc_html($group['street']) . ' (' . count($group['items']) . ')</summary>';
+        $address_count = 0;
+        foreach ($group['items'] as $entry) { $address_count += max(1, count($entry['data']['personen'])); }
+        echo '<details class="gm-street"><summary>' . esc_html($group['street']) . ' (' . $address_count . ')</summary>';
         foreach ($group['items'] as $entry) {
             $p = $entry['data'];
             echo '<details class="gm-house"><summary>' . esc_html($entry['pending'] ? $p['name'] : $p['name']) . ' (' . count($p['personen']) . ')</summary>';
