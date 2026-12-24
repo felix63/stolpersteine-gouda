@@ -5,6 +5,9 @@
 .gm-stolpersteine .gm-house {margin-left: 1rem; border-bottom: 0;}
 .gm-stolpersteine .gm-street > summary {font-size: 1rem;}
 .gm-stolpersteine .gm-house > summary {font-size: .9rem;}
+.gm-stolpersteine .gm-person-row {display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem;}
+.gm-stolpersteine .gm-person-photo {flex: 0 0 auto; text-align: center; font-size: .68rem;}
+.gm-stolpersteine .gm-person-photo img {display: block; width: 84px; height: 64px; object-fit: cover; margin: 0 auto .15rem;}
 .gm-stolpersteine .gm-addresses + h2 {margin-top: 2rem;}
 .gm-stolpersteine .gm-square-marker {background: none; border: 0;}
 .gm-stolpersteine .gm-square-marker span {display: block; width: 12px; height: 12px; margin: 1px; background: #d7ad47; border: 1px solid #222; box-sizing: border-box;}
