@@ -76,7 +76,8 @@
       } else {
         outer = document.createElement('details');
         outer.className = 'gm-street';
-        outer.appendChild(el('summary', group.street + ' (' + group.items.length + ')'));
+        var addressCount = group.items.reduce(function (total, item) { return total + Math.max(1, (item.p.personen || []).length); }, 0);
+        outer.appendChild(el('summary', group.street + ' (' + addressCount + ')'));
         group.items.forEach(function (item) {
           var house = document.createElement('details');
           house.className = 'gm-house';
