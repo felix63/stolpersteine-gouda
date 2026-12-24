@@ -2,16 +2,16 @@
 /**
  * Plugin Name: Stolpersteine Gouda Kaart
  * Description: Kaart en adressenlijst voor de Stolpersteine in Gouda. Gebruik [stolpersteine_gouda].
- * Version: 1.4.1
+ * Version: 1.4.2
  * License: GPL-2.0-or-later
  */
 if (!defined('ABSPATH')) { exit; }
 function gm_stolpersteine_assets() {
     $base = plugin_dir_url(__FILE__);
     wp_enqueue_style('gm-leaflet', $base . 'vendor/leaflet/leaflet.css', array(), '1.9.4');
-    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.4.1');
+    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.4.2');
     wp_enqueue_script('gm-leaflet', $base . 'vendor/leaflet/leaflet.js', array(), '1.9.4', true);
-    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.4.1', true);
+    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.4.2', true);
 }
 function gm_stolpersteine_page_assets() {
     global $post;
@@ -28,6 +28,19 @@ function gm_stolpersteine_read_json($filename) {
         $decoded = is_string($contents) ? json_decode($contents, true) : null;
         if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
             return $decoded;
+        }
+
+        // Some hosts disable file_get_contents for plugin files while allowing
+        // PHP to include files from the plugin directory. JSON is emitted as
+        // plain text by PHP when included, so capture and decode that output.
+        if (is_file($path) && is_readable($path)) {
+            ob_start();
+            @include $path;
+            $included_contents = ob_get_clean();
+            $decoded = json_decode($included_contents, true);
+            if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+                return $decoded;
+            }
         }
     }
 
