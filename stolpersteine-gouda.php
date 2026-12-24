@@ -2,16 +2,16 @@
 /**
  * Plugin Name: Stolpersteine Gouda Kaart
  * Description: Kaart en adressenlijst voor de Stolpersteine in Gouda. Gebruik [stolpersteine_gouda].
- * Version: 1.4.0
+ * Version: 1.4.1
  * License: GPL-2.0-or-later
  */
 if (!defined('ABSPATH')) { exit; }
 function gm_stolpersteine_assets() {
     $base = plugin_dir_url(__FILE__);
     wp_enqueue_style('gm-leaflet', $base . 'vendor/leaflet/leaflet.css', array(), '1.9.4');
-    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.4.0');
+    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.4.1');
     wp_enqueue_script('gm-leaflet', $base . 'vendor/leaflet/leaflet.js', array(), '1.9.4', true);
-    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.4.0', true);
+    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.4.1', true);
 }
 function gm_stolpersteine_page_assets() {
     global $post;
@@ -20,11 +20,33 @@ function gm_stolpersteine_page_assets() {
     }
 }
 add_action('wp_enqueue_scripts', 'gm_stolpersteine_page_assets');
+function gm_stolpersteine_read_json($filename) {
+    $path = plugin_dir_path(__FILE__) . $filename;
+    $contents = @file_get_contents($path);
+    $decoded = is_string($contents) ? json_decode($contents, true) : null;
+    if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+        return $decoded;
+    }
+
+    // Some hosts restrict local file access for plugins. In that case, try the
+    // same file through the site's public plugin URL.
+    $url = plugins_url($filename, __FILE__);
+    $response = wp_remote_get($url, array('timeout' => 10, 'limit_response_size' => 2000000));
+    if (is_wp_error($response) || wp_remote_retrieve_response_code($response) !== 200) {
+        return null;
+    }
+    $decoded = json_decode(wp_remote_retrieve_body($response), true);
+    return (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) ? $decoded : null;
+}
 function gm_stolpersteine_map() {
     gm_stolpersteine_assets();
-    $data = json_decode(file_get_contents(__DIR__ . '/locations.geojson'), true);
-    $pending = json_decode(file_get_contents(__DIR__ . '/pending.json'), true);
-    $features = $data['features'];
+    $data = gm_stolpersteine_read_json('locations.geojson');
+    $pending = gm_stolpersteine_read_json('pending.json');
+    $features = (is_array($data) && isset($data['features']) && is_array($data['features'])) ? $data['features'] : null;
+    if ($features === null) {
+        return '<p class="gm-data-error">De Stolpersteingegevens konden niet worden geladen. Probeer het later opnieuw of neem contact op met de beheerder.</p>';
+    }
+    if (!is_array($pending)) { $pending = array(); }
     ob_start();
     ?>
     <section class="gm-stolpersteine">
@@ -34,7 +56,7 @@ function gm_stolpersteine_map() {
       <script type="application/json" class="gm-map-data"><?php echo wp_json_encode($features, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
       <h2>Adressen op de kaart</h2>
       <div class="gm-addresses">
-      <?php gm_stolpersteine_grouped_list($features, false); ?>
+    <?php gm_stolpersteine_grouped_list($features, false); ?>
       </div>
       <?php if ($pending) : ?>
       <h2>Adressen waarvan de kaartpositie nog wordt gecontroleerd</h2>
