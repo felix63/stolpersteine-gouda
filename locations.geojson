@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 113009)
-Total output lines: 6805
-
 {
   "type": "FeatureCollection",
   "features": [
@@ -3080,7 +3077,747 @@ Total output lines: 6805
         ],
         "route": "http://www.goudsmetaheerhuis.nl/stolpersteine-route-2-lage-gouwe-34/",
         "status": "Exact adres",
-        "description": "<h3>Lage Gouwe 34</h3><ul><li><strong>Menachem Birnbaum</strong><br>Geboren 13-03-1893 te Wenen<br>Overleden 13-03-1943 te Sobibor</li><li><strong>Ernestine Birnbaum-Helfmann</strong><br>Geboren 12-07-1895 te Stanislauw<br>Overleden 13-03-1943 te Sobibor</li><li><strong>Raphael Birnbaum</strong><br>Geboren 05-07-1919 te Berlijn<br>Overleden 13-03-1943 te Sobibor</li><li><strong>Hanna Birnbaum</strong><br>Geboren 10-10-1921 te Berlijn<br>Overleden 13-03-1943 te Sobibor</li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-2-lage-gouwe-34/\">Bekijk…13009 tokens truncated…     "properties": {
+        "description": "<h3>Lage Gouwe 34</h3><ul><li><strong>Menachem Birnbaum</strong><br>Geboren 13-03-1893 te Wenen<br>Overleden 13-03-1943 te Sobibor</li><li><strong>Ernestine Birnbaum-Helfmann</strong><br>Geboren 12-07-1895 te Stanislauw<br>Overleden 13-03-1943 te Sobibor</li><li><strong>Raphael Birnbaum</strong><br>Geboren 05-07-1919 te Berlijn<br>Overleden 13-03-1943 te Sobibor</li><li><strong>Hanna Birnbaum</strong><br>Geboren 10-10-1921 te Berlijn<br>Overleden 13-03-1943 te Sobibor</li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-2-lage-gouwe-34/\">Bekijk de routepagina</a>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.70825607,
+          52.00962795
+        ]
+      },
+      "properties": {
+        "name": "Lage Gouwe 84",
+        "popup": "<h3>Lage Gouwe 84</h3><ul><li><strong>Bertha Zwarenstein</strong><br>Geboren 15-10-1911 te Strijen<br>Overleden 30-09-1942 te Auschwitz</li><li><strong>David Seijffers</strong><br>Geboren 17-07-1899 te Gouda<br>Overleden 19-02-1943 te Auschwitz</li><li><strong>Heintje Seijffers-Cohen</strong><br>Geboren 16-06-1902 te Amsterdam<br>Overleden 28-05-1943 te Sobibor</li><li><strong>Annetta Seijffers</strong><br>Geboren 21-12-1927 te Gouda<br>Overleden 28-05-1943 te Sobibor</li><li><strong>Salomon Seijffers</strong><br>Geboren 06-12-1929 te Gouda<br>Overleden 28-05-1943 te Sobibor</li><li><strong>Rozetta Seijffers</strong><br>Geboren 22-10-1934 te Gouda<br>Overleden 28-05-1943 te Sobibor</li><li><strong>Saam Seijffers</strong><br>Geboren 19-02-1898 te Gouda<br>Overleden 09-07-1943 te Sobibor</li><li><strong>Annette Mia Seijffers</strong><br>Geboren 19-11-1936 te Gouda<br>Overleden 11-06-1943 te Sobibor</li><li><strong>Betje Fijtje Seijffers-Frenkel</strong><br>Geboren 09-09-1902 te Pernis<br>Overleden 11-06-1943 te Sobibor</li></ul><a href=\"https://www.goudsmetaheerhuis.nl/stolpersteine-route-3-lage-gouwe-84/\">Bekijk de routepagina</a>",
+        "personen": [
+          {
+            "naam": "Bertha Zwarenstein",
+            "geboortedatum": "15-10-1911",
+            "geboren": "Strijen",
+            "overleden": "30-09-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Stolperstein_voor_Bertha_Zwarenstein.jpg/250px-Stolperstein_voor_Bertha_Zwarenstein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolperstein_voor_Bertha_Zwarenstein.jpg",
+            "afbeelding_alt": "Stolperstein voor Bertha Zwarenstein"
+          },
+          {
+            "naam": "David Seijffers",
+            "geboortedatum": "17-07-1899",
+            "geboren": "Gouda",
+            "overleden": "19-02-1943",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Stolpersteine_Gouda_Lage_Gouwe84_%28detail_4%29.jpg/250px-Stolpersteine_Gouda_Lage_Gouwe84_%28detail_4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lage_Gouwe84_(detail_4).jpg",
+            "afbeelding_alt": "Stolperstein voor David Seijffers"
+          },
+          {
+            "naam": "Heintje Seijffers-Cohen",
+            "geboortedatum": "16-06-1902",
+            "geboren": "Amsterdam",
+            "overleden": "28-05-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Stolpersteine_Gouda_Lage_Gouwe84_%28detail_5%29.jpg/250px-Stolpersteine_Gouda_Lage_Gouwe84_%28detail_5%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lage_Gouwe84_(detail_5).jpg",
+            "afbeelding_alt": "Stolperstein voor Heintje Seijffers-Cohen"
+          },
+          {
+            "naam": "Annetta Seijffers",
+            "geboortedatum": "21-12-1927",
+            "geboren": "Gouda",
+            "overleden": "28-05-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Stolpersteine_Gouda_Lage_Gouwe84_%28detail_6%29.jpg/250px-Stolpersteine_Gouda_Lage_Gouwe84_%28detail_6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lage_Gouwe84_(detail_6).jpg",
+            "afbeelding_alt": "Stolperstein voor Annetta Seijffers"
+          },
+          {
+            "naam": "Salomon Seijffers",
+            "geboortedatum": "06-12-1929",
+            "geboren": "Gouda",
+            "overleden": "28-05-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Stolpersteine_Gouda_Lage_Gouwe84_%28detail_7%29.jpg/250px-Stolpersteine_Gouda_Lage_Gouwe84_%28detail_7%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lage_Gouwe84_(detail_7).jpg",
+            "afbeelding_alt": "Stolperstein voor Salomon Seijffers"
+          },
+          {
+            "naam": "Rozetta Seijffers",
+            "geboortedatum": "22-10-1934",
+            "geboren": "Gouda",
+            "overleden": "28-05-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Stolpersteine_Gouda_Lage_Gouwe84_%28detail_8%29.jpg/250px-Stolpersteine_Gouda_Lage_Gouwe84_%28detail_8%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lage_Gouwe84_(detail_8).jpg",
+            "afbeelding_alt": "Stolperstein voor Rozetta Seijffers"
+          },
+          {
+            "naam": "Saam Seijffers",
+            "geboortedatum": "19-02-1898",
+            "geboren": "Gouda",
+            "overleden": "09-07-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Stolpersteine_Gouda_Lage_Gouwe84_%28detail_1%29.jpg/250px-Stolpersteine_Gouda_Lage_Gouwe84_%28detail_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lage_Gouwe84_(detail_1).jpg",
+            "afbeelding_alt": "Stolperstein voor Saam Seijffers"
+          },
+          {
+            "naam": "Annette Mia Seijffers",
+            "geboortedatum": "19-11-1936",
+            "geboren": "Gouda",
+            "overleden": "11-06-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Stolpersteine_Gouda_Lage_Gouwe84_%28detail_2%29.jpg/250px-Stolpersteine_Gouda_Lage_Gouwe84_%28detail_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lage_Gouwe84_(detail_2).jpg",
+            "afbeelding_alt": "Stolperstein voor Annette Mia Seijffers"
+          },
+          {
+            "naam": "Betje Fijtje Seijffers-Frenkel",
+            "geboortedatum": "09-09-1902",
+            "geboren": "Pernis",
+            "overleden": "11-06-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Stolpersteine_Gouda_Lage_Gouwe84_%28detail_3%29.jpg/250px-Stolpersteine_Gouda_Lage_Gouwe84_%28detail_3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lage_Gouwe84_(detail_3).jpg",
+            "afbeelding_alt": "Stolperstein voor Betje Fijtje Seijffers-Frenkel"
+          }
+        ],
+        "route": "https://www.goudsmetaheerhuis.nl/stolpersteine-route-3-lage-gouwe-84/",
+        "status": "Exact adres",
+        "description": "<h3>Lage Gouwe 84</h3><ul><li><strong>Bertha Zwarenstein</strong><br>Geboren 15-10-1911 te Strijen<br>Overleden 30-09-1942 te Auschwitz</li><li><strong>David Seijffers</strong><br>Geboren 17-07-1899 te Gouda<br>Overleden 19-02-1943 te Auschwitz</li><li><strong>Heintje Seijffers-Cohen</strong><br>Geboren 16-06-1902 te Amsterdam<br>Overleden 28-05-1943 te Sobibor</li><li><strong>Annetta Seijffers</strong><br>Geboren 21-12-1927 te Gouda<br>Overleden 28-05-1943 te Sobibor</li><li><strong>Salomon Seijffers</strong><br>Geboren 06-12-1929 te Gouda<br>Overleden 28-05-1943 te Sobibor</li><li><strong>Rozetta Seijffers</strong><br>Geboren 22-10-1934 te Gouda<br>Overleden 28-05-1943 te Sobibor</li><li><strong>Saam Seijffers</strong><br>Geboren 19-02-1898 te Gouda<br>Overleden 09-07-1943 te Sobibor</li><li><strong>Annette Mia Seijffers</strong><br>Geboren 19-11-1936 te Gouda<br>Overleden 11-06-1943 te Sobibor</li><li><strong>Betje Fijtje Seijffers-Frenkel</strong><br>Geboren 09-09-1902 te Pernis<br>Overleden 11-06-1943 te Sobibor</li></ul><a href=\"https://www.goudsmetaheerhuis.nl/stolpersteine-route-3-lage-gouwe-84/\">Bekijk de routepagina</a>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.70792525,
+          52.00973294
+        ]
+      },
+      "properties": {
+        "name": "Lage Gouwe 98",
+        "popup": "<h3>Lage Gouwe 98</h3><ul><li><strong>Berl (Nachmann Beer) Hönig</strong><br>Geboren 10-02-1891 te Ustrzyki<br>Overleden 1943/1944 te Auschwitz</li><li><strong>Emilia (Mirl) Zangen</strong><br>Geboren 23-03-1893 te Krakau<br>Overleden 05-02-1943 te Auschwitz</li></ul>",
+        "personen": [
+          {
+            "naam": "Berl (Nachmann Beer) Hönig",
+            "geboortedatum": "10-02-1891",
+            "geboren": "Ustrzyki",
+            "overleden": "1943/1944",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Stolperstein_voor_Nachman_Dov_Berl_H%C3%B6nig.jpg/250px-Stolperstein_voor_Nachman_Dov_Berl_H%C3%B6nig.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolperstein_voor_Nachman_Dov_Berl_H%C3%B6nig.jpg",
+            "afbeelding_alt": "Stolperstein voor Berl (Nachmann Beer) Hönig"
+          },
+          {
+            "naam": "Emilia (Mirl) Zangen",
+            "geboortedatum": "23-03-1893",
+            "geboren": "Krakau",
+            "overleden": "05-02-1943",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Stolperstein_voor_Mirl_Emilie_H%C3%B6nig-Zangen.jpg/250px-Stolperstein_voor_Mirl_Emilie_H%C3%B6nig-Zangen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolperstein_voor_Mirl_Emilie_H%C3%B6nig-Zangen.jpg",
+            "afbeelding_alt": "Stolperstein voor Emilia (Mirl) Zangen"
+          }
+        ],
+        "route": "",
+        "status": "Exact adres",
+        "description": "<h3>Lage Gouwe 98</h3><ul><li><strong>Berl (Nachmann Beer) Hönig</strong><br>Geboren 10-02-1891 te Ustrzyki<br>Overleden 1943/1944 te Auschwitz</li><li><strong>Emilia (Mirl) Zangen</strong><br>Geboren 23-03-1893 te Krakau<br>Overleden 05-02-1943 te Auschwitz</li></ul>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.70671531,
+          52.01041276
+        ]
+      },
+      "properties": {
+        "name": "Lage Gouwe 144",
+        "popup": "<h3>Lage Gouwe 144</h3><ul><li><strong>Leon Schenk</strong><br>Geboren 27-12-1889 te Schoonhoven<br>Overleden 10-05-1942 te Auschwitz</li><li><strong>Roza Schenk-Keyser</strong><br>Geboren 24-12-1893 te Hameln<br>Overleden 10-05-1942 te Auschwitz</li><li><strong>Walter Markus Schenk</strong><br>Geboren 21-02-1921 te Bernburg<br>Overleden 31-10-1943 te Schoppinitz</li><li><strong>Herbert Schenk</strong><br>Geboren 22-09-1927 te Bernburg<br>Overleden 31-10-1943 te Schoppinitz</li><li><strong>Melach Bergmann</strong><br>Geboren 04-09-1878 te Kolomya<br>Overleden 16-04-1943 te Sobibor</li></ul><a href=\"https://www.goudsmetaheerhuis.nl/stolpersteine-route-6-lage-gouwe-144/\">Bekijk de routepagina</a>",
+        "personen": [
+          {
+            "naam": "Leon Schenk",
+            "geboortedatum": "27-12-1889",
+            "geboren": "Schoonhoven",
+            "overleden": "10-05-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Stolpersteine_Gouda_Lage_Gouwe_144_%28detail1%29.jpg/250px-Stolpersteine_Gouda_Lage_Gouwe_144_%28detail1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lage_Gouwe_144_(detail1).jpg",
+            "afbeelding_alt": "Stolperstein voor Leon Schenk"
+          },
+          {
+            "naam": "Roza Schenk-Keyser",
+            "geboortedatum": "24-12-1893",
+            "geboren": "Hameln",
+            "overleden": "10-05-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": ""
+          },
+          {
+            "naam": "Walter Markus Schenk",
+            "geboortedatum": "21-02-1921",
+            "geboren": "Bernburg",
+            "overleden": "31-10-1943",
+            "plaats_overlijden": "Schoppinitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Stolpersteine_Gouda_Lage_Gouwe_144_%28detail3%29.jpg/250px-Stolpersteine_Gouda_Lage_Gouwe_144_%28detail3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lage_Gouwe_144_(detail3).jpg",
+            "afbeelding_alt": "Stolperstein voor Walter Markus Schenk"
+          },
+          {
+            "naam": "Herbert Schenk",
+            "geboortedatum": "22-09-1927",
+            "geboren": "Bernburg",
+            "overleden": "31-10-1943",
+            "plaats_overlijden": "Schoppinitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Stolpersteine_Gouda_Lage_Gouwe_144_%28detail4%29.jpg/250px-Stolpersteine_Gouda_Lage_Gouwe_144_%28detail4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lage_Gouwe_144_(detail4).jpg",
+            "afbeelding_alt": "Stolperstein voor Herbert Schenk"
+          },
+          {
+            "naam": "Melach Bergmann",
+            "geboortedatum": "04-09-1878",
+            "geboren": "Kolomya",
+            "overleden": "16-04-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Stolperstein_voor_Melach_Bergmann.jpg/250px-Stolperstein_voor_Melach_Bergmann.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolperstein_voor_Melach_Bergmann.jpg",
+            "afbeelding_alt": "Stolperstein voor Melach Bergmann"
+          }
+        ],
+        "route": "https://www.goudsmetaheerhuis.nl/stolpersteine-route-6-lage-gouwe-144/",
+        "status": "Exact adres",
+        "description": "<h3>Lage Gouwe 144</h3><ul><li><strong>Leon Schenk</strong><br>Geboren 27-12-1889 te Schoonhoven<br>Overleden 10-05-1942 te Auschwitz</li><li><strong>Roza Schenk-Keyser</strong><br>Geboren 24-12-1893 te Hameln<br>Overleden 10-05-1942 te Auschwitz</li><li><strong>Walter Markus Schenk</strong><br>Geboren 21-02-1921 te Bernburg<br>Overleden 31-10-1943 te Schoppinitz</li><li><strong>Herbert Schenk</strong><br>Geboren 22-09-1927 te Bernburg<br>Overleden 31-10-1943 te Schoppinitz</li><li><strong>Melach Bergmann</strong><br>Geboren 04-09-1878 te Kolomya<br>Overleden 16-04-1943 te Sobibor</li></ul><a href=\"https://www.goudsmetaheerhuis.nl/stolpersteine-route-6-lage-gouwe-144/\">Bekijk de routepagina</a>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.70878421,
+          52.01118838
+        ]
+      },
+      "properties": {
+        "name": "Lange Groenendaal 38",
+        "popup": "<h3>Lange Groenendaal 38</h3><ul><li><strong>Levij Collem, van</strong><br>Geboren 19-12-1880 te Amsterdam<br>Overleden 14-05-1943 te Sobibor</li><li><strong>Rachel Collem-Cardozo, van</strong><br>Geboren 07-12-1883 te Amsterdam<br>Overleden 14-05-1943 te Sobibor</li><li><strong>Rozita Hanna Collem, van</strong><br>Geboren 23-10-1917 te Capelle a.d. IJssel<br>Overleden 16-04-1943 te Sobibor · <a href=\"https://www.goudsmetaheerhuis.nl/rozita-duijts-van-collem-van-de-lange-groenendaal-38/\">Lees het verhaal</a></li><li><strong>Isaak Schenkolewski</strong><br>Geboren 19-02-1906 te Hamburg<br>Overleden 31-03-1944 te Polen</li><li><strong>Klara Schenkolewski-Marx</strong><br>Geboren 20-05-1907 te Recklinghausen<br>Overleden 23-07-1943 te Sobibor</li><li><strong>Mirjam Schenkolewski</strong><br>Geboren 01-09-1934 te Hamburg<br>Overleden 23-07-1943 te Sobibor</li><li><strong>Moses Schenkolewski</strong><br>Geboren 07-04-1935 te Hamburg<br>Overleden 23-07-1943 te Sobibor</li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-8-lange-groenendaal-38/\">Bekijk de routepagina</a>",
+        "personen": [
+          {
+            "naam": "Levij Collem, van",
+            "geboortedatum": "19-12-1880",
+            "geboren": "Amsterdam",
+            "overleden": "14-05-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Stolpersteine_Gouda_Lange_Groenendaal38_%28detail_1%29.jpg/250px-Stolpersteine_Gouda_Lange_Groenendaal38_%28detail_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lange_Groenendaal38_(detail_1).jpg",
+            "afbeelding_alt": "Stolperstein voor Levij Collem, van"
+          },
+          {
+            "naam": "Rachel Collem-Cardozo, van",
+            "geboortedatum": "07-12-1883",
+            "geboren": "Amsterdam",
+            "overleden": "14-05-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Stolpersteine_Gouda_Lange_Groenendaal38_%28detail_2%29.jpg/250px-Stolpersteine_Gouda_Lange_Groenendaal38_%28detail_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lange_Groenendaal38_(detail_2).jpg",
+            "afbeelding_alt": "Stolperstein voor Rachel Collem-Cardozo, van"
+          },
+          {
+            "naam": "Rozita Hanna Collem, van",
+            "geboortedatum": "23-10-1917",
+            "geboren": "Capelle a.d. IJssel",
+            "overleden": "16-04-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "https://www.goudsmetaheerhuis.nl/rozita-duijts-van-collem-van-de-lange-groenendaal-38/",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Stolperstein_voor_Rozita_Hanna_Duijts-van_Collum.jpg/250px-Stolperstein_voor_Rozita_Hanna_Duijts-van_Collum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolperstein_voor_Rozita_Hanna_Duijts-van_Collum.jpg",
+            "afbeelding_alt": "Stolperstein voor Rozita Hanna Collem, van"
+          },
+          {
+            "naam": "Isaak Schenkolewski",
+            "geboortedatum": "19-02-1906",
+            "geboren": "Hamburg",
+            "overleden": "31-03-1944",
+            "plaats_overlijden": "Polen",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Stolpersteine_Gouda_Lange_Groenendaal_38_%28detail3%29.jpg/250px-Stolpersteine_Gouda_Lange_Groenendaal_38_%28detail3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lange_Groenendaal_38_(detail3).jpg",
+            "afbeelding_alt": "Stolperstein voor Isaak Schenkolewski"
+          },
+          {
+            "naam": "Klara Schenkolewski-Marx",
+            "geboortedatum": "20-05-1907",
+            "geboren": "Recklinghausen",
+            "overleden": "23-07-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Stolpersteine_Gouda_Lange_Groenendaal_38_%28detail4%29.jpg/250px-Stolpersteine_Gouda_Lange_Groenendaal_38_%28detail4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lange_Groenendaal_38_(detail4).jpg",
+            "afbeelding_alt": "Stolperstein voor Klara Schenkolewski-Marx"
+          },
+          {
+            "naam": "Mirjam Schenkolewski",
+            "geboortedatum": "01-09-1934",
+            "geboren": "Hamburg",
+            "overleden": "23-07-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Stolpersteine_Gouda_Lange_Groenendaal_38_%28detail5%29.jpg/250px-Stolpersteine_Gouda_Lange_Groenendaal_38_%28detail5%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lange_Groenendaal_38_(detail5).jpg",
+            "afbeelding_alt": "Stolperstein voor Mirjam Schenkolewski"
+          },
+          {
+            "naam": "Moses Schenkolewski",
+            "geboortedatum": "07-04-1935",
+            "geboren": "Hamburg",
+            "overleden": "23-07-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Stolpersteine_Gouda_Lange_Groenendaal_38_%28detail6%29.jpg/250px-Stolpersteine_Gouda_Lange_Groenendaal_38_%28detail6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lange_Groenendaal_38_(detail6).jpg",
+            "afbeelding_alt": "Stolperstein voor Moses Schenkolewski"
+          }
+        ],
+        "route": "http://www.goudsmetaheerhuis.nl/stolpersteine-route-8-lange-groenendaal-38/",
+        "status": "Exact adres",
+        "description": "<h3>Lange Groenendaal 38</h3><ul><li><strong>Levij Collem, van</strong><br>Geboren 19-12-1880 te Amsterdam<br>Overleden 14-05-1943 te Sobibor</li><li><strong>Rachel Collem-Cardozo, van</strong><br>Geboren 07-12-1883 te Amsterdam<br>Overleden 14-05-1943 te Sobibor</li><li><strong>Rozita Hanna Collem, van</strong><br>Geboren 23-10-1917 te Capelle a.d. IJssel<br>Overleden 16-04-1943 te Sobibor · <a href=\"https://www.goudsmetaheerhuis.nl/rozita-duijts-van-collem-van-de-lange-groenendaal-38/\">Lees het verhaal</a></li><li><strong>Isaak Schenkolewski</strong><br>Geboren 19-02-1906 te Hamburg<br>Overleden 31-03-1944 te Polen</li><li><strong>Klara Schenkolewski-Marx</strong><br>Geboren 20-05-1907 te Recklinghausen<br>Overleden 23-07-1943 te Sobibor</li><li><strong>Mirjam Schenkolewski</strong><br>Geboren 01-09-1934 te Hamburg<br>Overleden 23-07-1943 te Sobibor</li><li><strong>Moses Schenkolewski</strong><br>Geboren 07-04-1935 te Hamburg<br>Overleden 23-07-1943 te Sobibor</li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-8-lange-groenendaal-38/\">Bekijk de routepagina</a>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.70772381,
+          52.01065326
+        ]
+      },
+      "properties": {
+        "name": "Lange Groenendaal 82",
+        "popup": "<h3>Lange Groenendaal 82</h3><ul><li><strong>Emanuel Philip Creveld</strong><br>Geboren 14-04-1905 te Utrecht<br>Overleden 14-04-1942 te Auschwitz</li><li><strong>Lea Creveld-Gompers</strong><br>Geboren 25-02-1906 te Gouda<br>Overleden 23-07-1942 te Auschwitz</li><li><strong>Rebecca Anna Creveld</strong><br>Geboren 22-02-1933 te Utrecht<br>Overleden 23-07-1942 te Auschwitz</li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-7-lange-groenendaal-82/\">Bekijk de routepagina</a>",
+        "personen": [
+          {
+            "naam": "Emanuel Philip Creveld",
+            "geboortedatum": "14-04-1905",
+            "geboren": "Utrecht",
+            "overleden": "14-04-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Stolpersteine_Gouda_Lange_Groenendaal82_%28detail_1%29.jpg/250px-Stolpersteine_Gouda_Lange_Groenendaal82_%28detail_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lange_Groenendaal82_(detail_1).jpg",
+            "afbeelding_alt": "Stolperstein voor Emanuel Philip Creveld"
+          },
+          {
+            "naam": "Lea Creveld-Gompers",
+            "geboortedatum": "25-02-1906",
+            "geboren": "Gouda",
+            "overleden": "23-07-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Stolpersteine_Gouda_Lange_Groenendaal82_%28detail_3%29.jpg/250px-Stolpersteine_Gouda_Lange_Groenendaal82_%28detail_3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lange_Groenendaal82_(detail_3).jpg",
+            "afbeelding_alt": "Stolperstein voor Lea Creveld-Gompers"
+          },
+          {
+            "naam": "Rebecca Anna Creveld",
+            "geboortedatum": "22-02-1933",
+            "geboren": "Utrecht",
+            "overleden": "23-07-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Stolpersteine_Gouda_Lange_Groenendaal82_%28detail_2%29.jpg/250px-Stolpersteine_Gouda_Lange_Groenendaal82_%28detail_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lange_Groenendaal82_(detail_2).jpg",
+            "afbeelding_alt": "Stolperstein voor Rebecca Anna Creveld"
+          }
+        ],
+        "route": "http://www.goudsmetaheerhuis.nl/stolpersteine-route-7-lange-groenendaal-82/",
+        "status": "Exact adres",
+        "description": "<h3>Lange Groenendaal 82</h3><ul><li><strong>Emanuel Philip Creveld</strong><br>Geboren 14-04-1905 te Utrecht<br>Overleden 14-04-1942 te Auschwitz</li><li><strong>Lea Creveld-Gompers</strong><br>Geboren 25-02-1906 te Gouda<br>Overleden 23-07-1942 te Auschwitz</li><li><strong>Rebecca Anna Creveld</strong><br>Geboren 22-02-1933 te Utrecht<br>Overleden 23-07-1942 te Auschwitz</li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-7-lange-groenendaal-82/\">Bekijk de routepagina</a>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.70773945,
+          52.01064234
+        ]
+      },
+      "properties": {
+        "name": "Lange Groenendaal 84",
+        "popup": "<h3>Lange Groenendaal 84</h3><ul><li><strong>Levie Gompers</strong><br>Geboren 28-04-1874 te Gouda<br>Overleden 05-10-1942 te Auschwitz · <a href=\"http://www.goudsmetaheerhuis.nl/verhaal-van-levie-gompers-zijn-echtgenote-anna-gompers-van-kloeten-en-mozes-gompers/\">Lees het verhaal</a></li><li><strong>Anna van Gompers-van Kloeten</strong><br>Geboren 07-04-1871 te ’s-Hertogenbosch<br>Overleden 05-10-1942 te Auschwitz · <a href=\"http://www.goudsmetaheerhuis.nl/verhaal-van-levie-gompers-zijn-echtgenote-anna-gompers-van-kloeten-en-mozes-gompers/\">Lees het verhaal</a></li><li><strong>Mozes Gompers</strong><br>Geboren 20-04-1900 te Gouda<br>Overleden 18-08-1942 te Auschwitz · <a href=\"http://www.goudsmetaheerhuis.nl/verhaal-van-levie-gompers-zijn-echtgenote-anna-gompers-van-kloeten-en-mozes-gompers/\">Lees het verhaal</a></li></ul>",
+        "personen": [
+          {
+            "naam": "Levie Gompers",
+            "geboortedatum": "28-04-1874",
+            "geboren": "Gouda",
+            "overleden": "05-10-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "http://www.goudsmetaheerhuis.nl/verhaal-van-levie-gompers-zijn-echtgenote-anna-gompers-van-kloeten-en-mozes-gompers/",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Stolpersteine_Gouda_Lange_Groenendaal84_%28detail1%29.jpg/250px-Stolpersteine_Gouda_Lange_Groenendaal84_%28detail1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lange_Groenendaal84_(detail1).jpg",
+            "afbeelding_alt": "Stolperstein voor Levie Gompers"
+          },
+          {
+            "naam": "Anna van Gompers-van Kloeten",
+            "geboortedatum": "07-04-1871",
+            "geboren": "’s-Hertogenbosch",
+            "overleden": "05-10-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "http://www.goudsmetaheerhuis.nl/verhaal-van-levie-gompers-zijn-echtgenote-anna-gompers-van-kloeten-en-mozes-gompers/",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Stolpersteine_Gouda_Lange_Groenendaal84_%28detail3%29.jpg/250px-Stolpersteine_Gouda_Lange_Groenendaal84_%28detail3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lange_Groenendaal84_(detail3).jpg",
+            "afbeelding_alt": "Stolperstein voor Anna van Gompers-van Kloeten"
+          },
+          {
+            "naam": "Mozes Gompers",
+            "geboortedatum": "20-04-1900",
+            "geboren": "Gouda",
+            "overleden": "18-08-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "http://www.goudsmetaheerhuis.nl/verhaal-van-levie-gompers-zijn-echtgenote-anna-gompers-van-kloeten-en-mozes-gompers/",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Stolpersteine_Gouda_Lange_Groenendaal84_%28detail2%29.jpg/250px-Stolpersteine_Gouda_Lange_Groenendaal84_%28detail2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Lange_Groenendaal84_(detail2).jpg",
+            "afbeelding_alt": "Stolperstein voor Mozes Gompers"
+          }
+        ],
+        "route": "",
+        "status": "Exact adres",
+        "description": "<h3>Lange Groenendaal 84</h3><ul><li><strong>Levie Gompers</strong><br>Geboren 28-04-1874 te Gouda<br>Overleden 05-10-1942 te Auschwitz · <a href=\"http://www.goudsmetaheerhuis.nl/verhaal-van-levie-gompers-zijn-echtgenote-anna-gompers-van-kloeten-en-mozes-gompers/\">Lees het verhaal</a></li><li><strong>Anna van Gompers-van Kloeten</strong><br>Geboren 07-04-1871 te ’s-Hertogenbosch<br>Overleden 05-10-1942 te Auschwitz · <a href=\"http://www.goudsmetaheerhuis.nl/verhaal-van-levie-gompers-zijn-echtgenote-anna-gompers-van-kloeten-en-mozes-gompers/\">Lees het verhaal</a></li><li><strong>Mozes Gompers</strong><br>Geboren 20-04-1900 te Gouda<br>Overleden 18-08-1942 te Auschwitz · <a href=\"http://www.goudsmetaheerhuis.nl/verhaal-van-levie-gompers-zijn-echtgenote-anna-gompers-van-kloeten-en-mozes-gompers/\">Lees het verhaal</a></li></ul>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.71208657,
+          52.01110311
+        ]
+      },
+      "properties": {
+        "name": "Lange Tiendeweg 6",
+        "popup": "<h3>Lange Tiendeweg 6</h3><ul><li><strong>Aron Speier Holstein</strong><br>Geboren 06-09-1801 te Keulen<br>Overleden 27-10-1842 te Westerbork</li><li><strong>Irma Simon</strong><br>Geboren 27-06-1898 te Gemunden<br>Overleden 13-03-1943 te Sobibor</li><li><strong>Alfred Leo Speier Holstein</strong><br>Geboren 18-01-1838 te Hilgersberg<br>Overleden 13-03-1843 te Sobibor</li></ul>",
+        "personen": [
+          {
+            "naam": "Aron Speier Holstein",
+            "geboortedatum": "06-09-1801",
+            "geboren": "Keulen",
+            "overleden": "27-10-1842",
+            "plaats_overlijden": "Westerbork",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Stolperstein_voor_Aron_Speier_Holstein.jpg/250px-Stolperstein_voor_Aron_Speier_Holstein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolperstein_voor_Aron_Speier_Holstein.jpg",
+            "afbeelding_alt": "Stolperstein voor Aron Speier Holstein"
+          },
+          {
+            "naam": "Irma Simon",
+            "geboortedatum": "27-06-1898",
+            "geboren": "Gemunden",
+            "overleden": "13-03-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Stolperstein_voor_Irma_Speier_Holstein-Simon.jpg/250px-Stolperstein_voor_Irma_Speier_Holstein-Simon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolperstein_voor_Irma_Speier_Holstein-Simon.jpg",
+            "afbeelding_alt": "Stolperstein voor Irma Simon"
+          },
+          {
+            "naam": "Alfred Leo Speier Holstein",
+            "geboortedatum": "18-01-1838",
+            "geboren": "Hilgersberg",
+            "overleden": "13-03-1843",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Stolperstein_voor_Alfred_Leo_Speier_Holstein.jpg/250px-Stolperstein_voor_Alfred_Leo_Speier_Holstein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolperstein_voor_Alfred_Leo_Speier_Holstein.jpg",
+            "afbeelding_alt": "Stolperstein voor Alfred Leo Speier Holstein"
+          }
+        ],
+        "route": "",
+        "status": "Exact adres",
+        "description": "<h3>Lange Tiendeweg 6</h3><ul><li><strong>Aron Speier Holstein</strong><br>Geboren 06-09-1801 te Keulen<br>Overleden 27-10-1842 te Westerbork</li><li><strong>Irma Simon</strong><br>Geboren 27-06-1898 te Gemunden<br>Overleden 13-03-1943 te Sobibor</li><li><strong>Alfred Leo Speier Holstein</strong><br>Geboren 18-01-1838 te Hilgersberg<br>Overleden 13-03-1843 te Sobibor</li></ul>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.71332254,
+          52.01157313
+        ]
+      },
+      "properties": {
+        "name": "Lange Tiendeweg 54",
+        "popup": "<h3>Lange Tiendeweg 54</h3><ul><li><strong>Edith Rosey Beek</strong><br>Geboren 21-04-1934 te Oss<br>Overleden 19-11-1943 te Auschwitz · <a href=\"http://www.goudsmetaheerhuis.nl/verhaal-van-edith-roseij-beek/\">Lees het verhaal</a></li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-11-lange-tiendeweg-54/\">Bekijk de routepagina</a>",
+        "personen": [
+          {
+            "naam": "Edith Rosey Beek",
+            "geboortedatum": "21-04-1934",
+            "geboren": "Oss",
+            "overleden": "19-11-1943",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "http://www.goudsmetaheerhuis.nl/verhaal-van-edith-roseij-beek/",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Stolpersteine_Gouda_Tiendeweg_%28detail%29.jpg/250px-Stolpersteine_Gouda_Tiendeweg_%28detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Tiendeweg_(detail).jpg",
+            "afbeelding_alt": "Stolperstein voor Edith Rosey Beek"
+          }
+        ],
+        "route": "http://www.goudsmetaheerhuis.nl/stolpersteine-route-11-lange-tiendeweg-54/",
+        "status": "Exact adres",
+        "description": "<h3>Lange Tiendeweg 54</h3><ul><li><strong>Edith Rosey Beek</strong><br>Geboren 21-04-1934 te Oss<br>Overleden 19-11-1943 te Auschwitz · <a href=\"http://www.goudsmetaheerhuis.nl/verhaal-van-edith-roseij-beek/\">Lees het verhaal</a></li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-11-lange-tiendeweg-54/\">Bekijk de routepagina</a>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.70993055,
+          52.01192536
+        ]
+      },
+      "properties": {
+        "name": "Markt 54",
+        "popup": "<h3>Markt 54</h3><ul><li><strong>Abraham Philip Wijnberg</strong><br>Geboren 28-02-1896 te Assen<br>Overleden 30-11-1942 te Schoppinitz</li><li><strong>Heintje Wijnberg-de Wit</strong><br>Geboren 21-01-1902 te Rotterdam<br>Overleden 05-10-1942 te Auschwitz</li><li><strong>Philip Abraham Wijnberg</strong><br>Geboren 23-09-1924 te Rotterdam<br>Overleden 02-07-1943 te Sobibor</li><li><strong>Mientje Aaltje Wijnberg</strong><br>Geboren 23-12-1925 te Rotterdam<br>Overleden 05-10-1942 te Auschwitz</li><li><strong>Aaltje Johanna Wijnberg</strong><br>Geboren 04-11-1930 te Rotterdam<br>Overleden 05-10-1942 te Auschwitz</li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-13-markt-54/\">Bekijk de routepagina</a>",
+        "personen": [
+          {
+            "naam": "Abraham Philip Wijnberg",
+            "geboortedatum": "28-02-1896",
+            "geboren": "Assen",
+            "overleden": "30-11-1942",
+            "plaats_overlijden": "Schoppinitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Stolpersteine_Gouda_Markt54_%28detail1%29.jpg/250px-Stolpersteine_Gouda_Markt54_%28detail1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Markt54_(detail1).jpg",
+            "afbeelding_alt": "Stolperstein voor Abraham Philip Wijnberg"
+          },
+          {
+            "naam": "Heintje Wijnberg-de Wit",
+            "geboortedatum": "21-01-1902",
+            "geboren": "Rotterdam",
+            "overleden": "05-10-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Stolpersteine_Gouda_Markt54_%28detail2%29.jpg/250px-Stolpersteine_Gouda_Markt54_%28detail2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Markt54_(detail2).jpg",
+            "afbeelding_alt": "Stolperstein voor Heintje Wijnberg-de Wit"
+          },
+          {
+            "naam": "Philip Abraham Wijnberg",
+            "geboortedatum": "23-09-1924",
+            "geboren": "Rotterdam",
+            "overleden": "02-07-1943",
+            "plaats_overlijden": "Sobibor",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Stolpersteine_Gouda_Markt54_%28detail3%29_nieuwe_versie.jpg/250px-Stolpersteine_Gouda_Markt54_%28detail3%29_nieuwe_versie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Markt54_(detail3)_nieuwe_versie.jpg",
+            "afbeelding_alt": "Stolperstein voor Philip Abraham Wijnberg"
+          },
+          {
+            "naam": "Mientje Aaltje Wijnberg",
+            "geboortedatum": "23-12-1925",
+            "geboren": "Rotterdam",
+            "overleden": "05-10-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Stolpersteine_Gouda_Markt54_%28detail4%29.jpg/250px-Stolpersteine_Gouda_Markt54_%28detail4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Markt54_(detail4).jpg",
+            "afbeelding_alt": "Stolperstein voor Mientje Aaltje Wijnberg"
+          },
+          {
+            "naam": "Aaltje Johanna Wijnberg",
+            "geboortedatum": "04-11-1930",
+            "geboren": "Rotterdam",
+            "overleden": "05-10-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Stolpersteine_Gouda_Markt54_%28detail5%29.jpg/250px-Stolpersteine_Gouda_Markt54_%28detail5%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Markt54_(detail5).jpg",
+            "afbeelding_alt": "Stolperstein voor Aaltje Johanna Wijnberg"
+          }
+        ],
+        "route": "http://www.goudsmetaheerhuis.nl/stolpersteine-route-13-markt-54/",
+        "status": "Exact adres",
+        "description": "<h3>Markt 54</h3><ul><li><strong>Abraham Philip Wijnberg</strong><br>Geboren 28-02-1896 te Assen<br>Overleden 30-11-1942 te Schoppinitz</li><li><strong>Heintje Wijnberg-de Wit</strong><br>Geboren 21-01-1902 te Rotterdam<br>Overleden 05-10-1942 te Auschwitz</li><li><strong>Philip Abraham Wijnberg</strong><br>Geboren 23-09-1924 te Rotterdam<br>Overleden 02-07-1943 te Sobibor</li><li><strong>Mientje Aaltje Wijnberg</strong><br>Geboren 23-12-1925 te Rotterdam<br>Overleden 05-10-1942 te Auschwitz</li><li><strong>Aaltje Johanna Wijnberg</strong><br>Geboren 04-11-1930 te Rotterdam<br>Overleden 05-10-1942 te Auschwitz</li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-13-markt-54/\">Bekijk de routepagina</a>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.69764705,
+          52.01064623
+        ]
+      },
+      "properties": {
+        "name": "Onder de Boompjes 59",
+        "popup": "<h3>Onder de Boompjes 59</h3><ul><li><strong>Jacheta Rozen</strong><br>Geboren 16-03-1915 te Lagow<br>Overleden 30-04-1943 te Auschwitz</li></ul>",
+        "personen": [
+          {
+            "naam": "Jacheta Rozen",
+            "geboortedatum": "16-03-1915",
+            "geboren": "Lagow",
+            "overleden": "30-04-1943",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Stolpersteine_Gouda_Onder_de_Boompjes59_%28detail%29.jpg/250px-Stolpersteine_Gouda_Onder_de_Boompjes59_%28detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Onder_de_Boompjes59_(detail).jpg",
+            "afbeelding_alt": "Stolperstein voor Jacheta Rozen"
+          }
+        ],
+        "route": "",
+        "status": "Exact adres",
+        "description": "<h3>Onder de Boompjes 59</h3><ul><li><strong>Jacheta Rozen</strong><br>Geboren 16-03-1915 te Lagow<br>Overleden 30-04-1943 te Auschwitz</li></ul>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.69748995,
+          52.010733
+        ]
+      },
+      "properties": {
+        "name": "Onder de Boompjes 65",
+        "popup": "<h3>Onder de Boompjes 65</h3><ul><li><strong>Chana Krill-Anklewicz</strong><br>Geboren 05-12-1908 te Lututow<br>Overleden 05-11-1942 te Auschwitz</li><li><strong>Ides Krill</strong><br>Geboren 23-03-1940 te Den Haag<br>Overleden 05-11-1942 te Auschwitz</li></ul>",
+        "personen": [
+          {
+            "naam": "Chana Krill-Anklewicz",
+            "geboortedatum": "05-12-1908",
+            "geboren": "Lututow",
+            "overleden": "05-11-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Stolpersteine_Gouda_Onder_de_Boompjes65_%28detail2%29.jpg/250px-Stolpersteine_Gouda_Onder_de_Boompjes65_%28detail2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Onder_de_Boompjes65_(detail2).jpg",
+            "afbeelding_alt": "Stolperstein voor Chana Krill-Anklewicz"
+          },
+          {
+            "naam": "Ides Krill",
+            "geboortedatum": "23-03-1940",
+            "geboren": "Den Haag",
+            "overleden": "05-11-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Stolpersteine_Gouda_Onder_de_Boompjes65_%28detail1%29.jpg/250px-Stolpersteine_Gouda_Onder_de_Boompjes65_%28detail1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolpersteine_Gouda_Onder_de_Boompjes65_(detail1).jpg",
+            "afbeelding_alt": "Stolperstein voor Ides Krill"
+          }
+        ],
+        "route": "",
+        "status": "Exact adres",
+        "description": "<h3>Onder de Boompjes 65</h3><ul><li><strong>Chana Krill-Anklewicz</strong><br>Geboren 05-12-1908 te Lututow<br>Overleden 05-11-1942 te Auschwitz</li><li><strong>Ides Krill</strong><br>Geboren 23-03-1940 te Den Haag<br>Overleden 05-11-1942 te Auschwitz</li></ul>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.71093757,
+          52.01010496
+        ]
+      },
+      "properties": {
+        "name": "Oosthaven 7",
+        "popup": "<h3>Oosthaven 7</h3><ul><li><strong>Selma Strauss</strong><br>Geboren 28-08-1874 te Wachenbuchen<br>Overleden 28-01-1944 te Auschwitz</li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-10-oosthaven-31/\">Bekijk de routepagina</a>",
+        "personen": [
+          {
+            "naam": "Selma Strauss",
+            "geboortedatum": "28-08-1874",
+            "geboren": "Wachenbuchen",
+            "overleden": "28-01-1944",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Stolperstein_voor_Selma_Maass-Strauss.jpg/250px-Stolperstein_voor_Selma_Maass-Strauss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolperstein_voor_Selma_Maass-Strauss.jpg",
+            "afbeelding_alt": "Stolperstein voor Selma Strauss"
+          }
+        ],
+        "route": "http://www.goudsmetaheerhuis.nl/stolpersteine-route-10-oosthaven-31/",
+        "status": "Exact adres",
+        "description": "<h3>Oosthaven 7</h3><ul><li><strong>Selma Strauss</strong><br>Geboren 28-08-1874 te Wachenbuchen<br>Overleden 28-01-1944 te Auschwitz</li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-10-oosthaven-31/\">Bekijk de routepagina</a>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.71120409,
+          52.00995445
+        ]
+      },
+      "properties": {
+        "name": "Oosthaven 10",
+        "popup": "<h3>Oosthaven 10</h3><ul><li><strong>Hester Swaep</strong><br>Geboren 02-11-1923 te Rotterdam<br>Overleden 30-09-1942 te Auschwitz · <a href=\"https://www.goudsmetaheerhuis.nl/hester-swaep-en-elie-valensie/\">Lees het verhaal</a></li><li><strong>Elie Valensi</strong><br>Geboren 15-05-1881 te Tunis<br>Overleden 24-09-1942 te Auschwitz · <a href=\"https://www.goudsmetaheerhuis.nl/hester-swaep-en-elie-valensie/\">Lees het verhaal</a></li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-10-oosthaven-31/\">Bekijk de routepagina</a>",
+        "personen": [
+          {
+            "naam": "Hester Swaep",
+            "geboortedatum": "02-11-1923",
+            "geboren": "Rotterdam",
+            "overleden": "30-09-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "https://www.goudsmetaheerhuis.nl/hester-swaep-en-elie-valensie/",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Stolperstein_voor_Hester_Swaep.jpg/250px-Stolperstein_voor_Hester_Swaep.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolperstein_voor_Hester_Swaep.jpg",
+            "afbeelding_alt": "Stolperstein voor Hester Swaep"
+          },
+          {
+            "naam": "Elie Valensi",
+            "geboortedatum": "15-05-1881",
+            "geboren": "Tunis",
+            "overleden": "24-09-1942",
+            "plaats_overlijden": "Auschwitz",
+            "verhaal": "https://www.goudsmetaheerhuis.nl/hester-swaep-en-elie-valensie/",
+            "afbeelding": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Stolperstein_voor_Elie_Valensi.jpg/250px-Stolperstein_voor_Elie_Valensi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "afbeeldingsbron": "https://commons.wikimedia.org/wiki/File:Stolperstein_voor_Elie_Valensi.jpg",
+            "afbeelding_alt": "Stolperstein voor Elie Valensi"
+          }
+        ],
+        "route": "http://www.goudsmetaheerhuis.nl/stolpersteine-route-10-oosthaven-31/",
+        "status": "Exact adres",
+        "description": "<h3>Oosthaven 10</h3><ul><li><strong>Hester Swaep</strong><br>Geboren 02-11-1923 te Rotterdam<br>Overleden 30-09-1942 te Auschwitz · <a href=\"https://www.goudsmetaheerhuis.nl/hester-swaep-en-elie-valensie/\">Lees het verhaal</a></li><li><strong>Elie Valensi</strong><br>Geboren 15-05-1881 te Tunis<br>Overleden 24-09-1942 te Auschwitz · <a href=\"https://www.goudsmetaheerhuis.nl/hester-swaep-en-elie-valensie/\">Lees het verhaal</a></li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-10-oosthaven-31/\">Bekijk de routepagina</a>"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.71224416,
+          52.00911691
+        ]
+      },
+      "properties": {
         "name": "Oosthaven 31",
         "popup": "<h3>Oosthaven 31</h3><ul><li><strong>Sibilla Tas</strong><br>Geboren 15-02-1863 te Amsterdam<br>Overleden 17-12-1943 te Westerbork</li><li><strong>Schafte Adler</strong><br>Geboren 25-12-1856 te Höringhausen<br>Overleden 23-07-1943 te Sobibor</li><li><strong>Amalie Adler-Herz</strong><br>Geboren 02-12-1863 te Dorsen<br>Overleden 23-07-1943 te Sobibor</li><li><strong>Isaak Alter</strong><br>Geboren 01-10-1887 te Den Haag<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Jacob Levy Baren van</strong><br>Geboren 09-07-1866 te Almelo<br>Overleden 21-05-1943 te Sobibor · <a href=\"https://www.goudsmetaheerhuis.nl/verhalen-van-acht-bewoners-van-joods-bejaardencentrumacht-stolpersteine-voor-de-oosthaven-31/#van-Baren\">Lees het verhaal</a></li><li><strong>Lina Benjamin-Bender</strong><br>Geboren 09-05-1870 te Frankfurt am Main<br>Overleden 23-07-1943 te Sobibor</li><li><strong>Rosa Brink ten</strong><br>Geboren 10-08-1896 te Dortmund<br>Overleden 26-02-1943 te Auschwitz · <a href=\"https://www.goudsmetaheerhuis.nl/verhalen-van-acht-bewoners-van-joods-bejaardencentrumacht-stolpersteine-voor-de-oosthaven-31/#Rosa-ten-Brink\">Lees het verhaal</a></li><li><strong>David van Buuren</strong><br>Geboren 13-12-1864 te Amsterdam<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Jannetta Cohen-Mainzer</strong><br>Geboren 19-06-1861 te Borculo<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Helena Markens</strong><br>Geboren 07-12-1873 te Zwolle<br>Overleden 07-05-1943 te Sobibor</li><li><strong>Ida Cohen-Wallach</strong><br>Geboren 31-01-1897 te Hofkeismar<br>Overleden 09-07-1943 te Sobibor · <a href=\"https://www.goudsmetaheerhuis.nl/verhalen-van-acht-bewoners-van-joods-bejaardencentrumacht-stolpersteine-voor-de-oosthaven-31/#Cohen-Wallach\">Lees het verhaal</a></li><li><strong>Betje Boena Dam-Frank van</strong><br>Geboren 16-07-1875 te Ootmarsum<br>Overleden 02-07-1943 te Sobibor</li><li><strong>Leopold Davids</strong><br>Geboren 23-10-1872 te Darfeld<br>Overleden 16-05-1943 te Westerbork</li><li><strong>Julie Davids-Cohen</strong><br>Geboren 03-12-1875 te Dinslaken<br>Overleden 23-07-1943 te Sobibor</li><li><strong>Paulina Elzas-Gersons</strong><br>Geboren 17-10-1849 te Tilburg<br>Overleden 16-04-1943 te Sobibor</li><li><strong>Catharina Jacoba Gersons-Salomon</strong><br>Geboren 23-03-1866 te Wijk bij Duurstede<br>Overleden 16-04-1943 te Sobibor</li><li><strong>Reintje Gompers-Beem</strong><br>Geboren 24-08-1868 te Elburg<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Markus Grunwerg</strong><br>Geboren 03-05-1903 te Kolomyja<br>Overleden 04-06-1943 te Sobibor</li><li><strong>Grietje Haalman-Minco</strong><br>Geboren 02-11-1861 te Oldenzaal<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Kaatje Hasselt-Bernard van</strong><br>Geboren 23-08-1871 te Groningen<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Lion Heijmans</strong><br>Geboren 17-10-1862 te Utrecht<br>Overleden 16-07-1943 te Sobibor</li><li><strong>Henri Heijmans</strong><br>Geboren 23-12-1866 te Breda<br>Overleden 05-07-1943 te Sobibor</li><li><strong>Antje van Heijmans-Kloeten</strong><br>Geboren 16-03-1861 te Zierikzee<br>Overleden 05-07-1943 te Sobibor</li><li><strong>Elias Herzenberg</strong><br>Geboren 30-06-1868 te Tuckum<br>Overleden 05-10-1942 te Auschwitz</li><li><strong>Frieda Herzenberg-Ettlinger</strong><br>Geboren 04-01-1885 te Mannheim<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Julius Hirschberg</strong><br>Geboren 13-06-1905 te Zwesten<br>Overleden 20-02-1945 te Dachau</li><li><strong>Samuel Salomon Khan</strong><br>Geboren 30-07-1868 te Ruinen<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Bertha Kuijp-de Groot, van der</strong><br>Geboren 12-10-1867 te Eindhoven<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Grete Lang</strong><br>Geboren 29-01-1907 te Eger<br>Overleden 28-05-1943 te Sobibor</li><li><strong>Sara Biberfeld</strong><br>Geboren 06-05-1873 te Breslau<br>Overleden 17-03-1945 te Bergen-Belsen · <a href=\"https://www.goudsmetaheerhuis.nl/verhalen-van-acht-bewoners-van-joods-bejaardencentrumacht-stolpersteine-voor-de-oosthaven-31/#Sara-Lange-Biberfeld\">Lees het verhaal</a></li><li><strong>Levi Leeuw, de</strong><br>Geboren 03-11-1861 te Oude Tonge<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Elisabeth Leeuw-de Leeuw, de</strong><br>Geboren 14-06-1860 te Tiel<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Lili Marie Leeuw Dreijfus, de</strong><br>Geboren 28-03-1920 te Sulzbach<br>Overleden 30-03-1943 te Sobibor · <a href=\"https://www.goudsmetaheerhuis.nl/verhalen-van-acht-bewoners-van-joods-bejaardencentrumacht-stolpersteine-voor-de-oosthaven-31/#de-Leeuw-Dreijfus\">Lees het verhaal</a></li><li><strong>Helena Levie, de</strong><br>Geboren 25-02-1908 te Groningen<br>Overleden 04-06-1943 te Sobibor</li><li><strong>Emma Levy-Mildenberg</strong><br>Geboren 15-01-1863 te Fröndenberg<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Heintje Limburg-de Vries</strong><br>Geboren 25-01-1862 te Amsterdam<br>Overleden 30-04-1943 te Sobibor</li><li><strong>Zirje Hudij Adele Linder-Sommer</strong><br>Geboren 16-09-1874 te Gurahumora<br>Overleden 23-07-1943 te Sobibor</li><li><strong>Ruth Loewy</strong><br>Geboren 17-12-1920 te Hoppstaedten<br>Overleden 09-11-1942 te Auschwitz · <a href=\"https://www.goudsmetaheerhuis.nl/verhalen-van-acht-bewoners-van-joods-bejaardencentrumacht-stolpersteine-voor-de-oosthaven-31/#Ruth-Loewy\">Lees het verhaal</a></li><li><strong>Judith Maarsen, van</strong><br>Geboren 15-02-1879 te Amsterdam<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Bertus Samuel Meijer</strong><br>Geboren 26-08-1915 te Montfoort<br>Overleden 28-05-1943 te Sobibor</li><li><strong>Jacoba Keetje Meijer</strong><br>Geboren 05-07-1923 te Gouda<br>Overleden 28-05-1943 te Sobibor</li><li><strong>Louise Sara Michaelis-Schmul</strong><br>Geboren 13-12-1872 te Bromberg<br>Overleden 05-07-1943 te Sobibor</li><li><strong>Margarete Michelson</strong><br>Geboren 12-09-1902 te Seligenstadt<br>Overleden 10-11-1944 te Midden-Europa</li><li><strong>Lea Minco-Schweiger</strong><br>Geboren 01-03-1867 te Lochem<br>Overleden 30-04-1943 te Sobibor</li><li><strong>Manus Minco</strong><br>Geboren 26-08-1863 te Oldenzaal<br>Overleden 16-04-1943 te Sobibor · <a href=\"https://www.goudsmetaheerhuis.nl/verhalen-van-acht-bewoners-van-joods-bejaardencentrumacht-stolpersteine-voor-de-oosthaven-31/#Minco\">Lees het verhaal</a></li><li><strong>Roza Palm</strong><br>Geboren 26-08-1915 te Coevorden<br>Overleden 28-05-1943 te Sobibor</li><li><strong>Eva Piller-de Vrede</strong><br>Geboren 28-12-1852 te Rotterdam <br>Overleden 23-04-1943 te Sobibor</li><li><strong>Emma Roos-Alexander</strong><br>Geboren 31-10-1865 te Meppen<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Anna Rosenfeld</strong><br>Geboren 05-09-1884 te Marktbreit<br>Overleden 30-04-1943 te Sobibor</li><li><strong>Babette Schönfeld-Adelsdorfer</strong><br>Geboren 28-07-1868 te Walsdorf<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Gustav Seemann</strong><br>Geboren 23-03-1880 te Aschbach<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Annetta Seijffers-Jong</strong><br>Geboren 22-07-1873 te Naaldwijk<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Antonie Kahn</strong><br>Geboren 12-01-1874 te Hechtsheim<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Henriëtte Simons</strong><br>Geboren 03-12-1857 te Gouda<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Marie Spier-Rosenfeld</strong><br>Geboren 27-05-1868 te Marktbreit<br>Overleden 30-04-1943 te Sobibor</li><li><strong>Eva Stranders</strong><br>Geboren 24-09-1852 te Ridderkerk<br>Overleden 16-04-1943 te Sobibor</li><li><strong>Saartje Vroman</strong><br>Geboren 19-04-1871 te Rotterdam<br>Overleden 24-09-1943 te Auschwitz</li><li><strong>Helena Wagenaar-Duizend</strong><br>Geboren 18-08-1866 te Amsterdam<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Rebekka Weil-Weil</strong><br>Geboren 24-03-1862 te Schmieheim<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Jacob Simon Weijl</strong><br>Geboren 12-06-1871 te Rotterdam<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Bernard Marcel Weill</strong><br>Geboren 12-11-1885 te Hagenau<br>Overleden 24-09-1942 te Auschwitz · <a href=\"https://www.goudsmetaheerhuis.nl/verhalen-van-acht-bewoners-van-joods-bejaardencentrumacht-stolpersteine-voor-de-oosthaven-31/#Bernard-Marcel-Weill\">Lees het verhaal</a></li><li><strong>Mientje Wijnberg-Groenberg</strong><br>Geboren 15-02-1869 te Winschoten<br>Overleden 30-04-1943 te Sobibor</li><li><strong>Rozette Wolf, de</strong><br>Geboren 14-04-1863 te Gouda<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Mietje Wolf, de</strong><br>Geboren 22-12-1870 te Gouda<br>Overleden 23-04-1943 te Sobibor</li><li><strong>Saartje Zeelander-Morel</strong><br>Geboren 04-02-1861 te Brielle<br>Overleden 23-04-1943 te Sobibor</li></ul><a href=\"http://www.goudsmetaheerhuis.nl/stolpersteine-route-10-oosthaven-31/\">Bekijk de routepagina</a>",
         "personen": [
