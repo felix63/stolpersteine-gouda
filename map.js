@@ -17,16 +17,21 @@
     if (person.afbeelding) {
       var photoLink = el('a');
       photoLink.className = 'gm-person-photo';
-      photoLink.href = person.afbeeldingsbron || person.afbeelding;
+      photoLink.href = person.afbeelding;
       photoLink.target = '_blank';
       photoLink.rel = 'noopener';
+      photoLink.style.cssText = 'float: right; margin-left: 15px; margin-bottom: 10px;';
       var photo = el('img');
       photo.src = person.afbeelding;
       photo.alt = person.afbeelding_alt || ('Afbeelding van de Stolperstein voor ' + (person.naam || ''));
       photo.loading = 'lazy';
+      photo.style.cssText = 'float: right; margin-left: 15px; margin-bottom: 10px;';
       photoLink.appendChild(photo);
-      photoLink.appendChild(el('span', 'Foto op Wikimedia Commons'));
       row.appendChild(photoLink);
+      var source = addLink(row, 'Wikimedia Commons', person.afbeeldingsbron || person.afbeelding);
+      source.className = 'gm-image-source';
+      source.target = '_blank';
+      source.rel = 'noopener';
     }
     li.appendChild(row);
     li.appendChild(document.createTextNode('Geboren ' + (person.geboortedatum || '') + ' te ' + (person.geboren || '')));
@@ -45,7 +50,7 @@
     var groups = Object.create(null), order = [];
     features.forEach(function (feature, index) {
       var p = feature.properties || feature;
-      var match = (p.name || '').match(/^(.*?)(?:\s+(\d+\s*[a-zA-Z]?(?:[-/]\w+)?))$/);
+      var match = (p.name || '').trim().match(/^(.*?)(?:\s+(\d+[a-zA-Z]?(?:[-/]\w+)?))$/);
       var street = match ? match[1].trim() : p.name;
       var key = street.toLocaleLowerCase();
       if (!groups[key]) { groups[key] = {street: street, items: []}; order.push(key); }
@@ -54,6 +59,7 @@
     order.sort(function (a, b) { return groups[a].street.localeCompare(groups[b].street, 'nl'); });
     order.forEach(function (key) {
       var group = groups[key], outer;
+      group.items.sort(function (a, b) { return a.p.name.localeCompare(b.p.name, 'nl', {numeric: true, sensitivity: 'base'}); });
       if (group.items.length === 1) {
         var single = group.items[0];
         outer = document.createElement('details');
@@ -111,6 +117,7 @@
     var markers = features.map(function (f) {
       var p = f.properties, box = el('div'), ul = el('ul');
       box.className = 'gm-popup';
+      ul.className = 'gm-people';
       box.appendChild(el('h3', p.name));
       if (p.status && p.status.indexOf('Voorlopig') === 0) box.appendChild(el('p', 'Voorlopige positie bij nummer 12.'));
       if (p.route) addLink(box, 'Bekijk de routepagina', p.route);
@@ -120,7 +127,30 @@
       if (p.status && p.status.indexOf('Straatindicatie') !== -1) box.appendChild(el('p', 'Kaartpunt is een indicatie op straatniveau.'));
       return L.marker([xy[1], xy[0]], {title: p.name, icon: square}).addTo(map).bindPopup(box, {maxWidth: 340, maxHeight: 350});
     });
-    if (markers.length) map.fitBounds(L.featureGroup(markers).getBounds(), {padding: [25, 25], maxZoom: 15});
+    var landmarks = [
+      {name: 'Voormalige synagoge — Turfmarkt 23', coordinates: [4.70821, 52.01193], description: 'In 1798 kocht de joodse gemeente Gouda een voormalige doopsgezinde schuilkerk en richtte die in als synagoge.\nOmdat het gebouw bouwvallig was, werd met ingezameld geld een nieuwe synagoge gebouwd.\nDeze synagoge aan de Turfmarkt werd op 14 september 1827 ingewijd. Na een eeuw van bloei vierde de gemeente in 1927 het jubileum in een gerestaureerd gebouw. Na de oorlog verkocht de joodse gemeente de synagoge aan de Vrije Evangelische Gemeente.'},
+      {name: 'Metaheerhuis — Teixeira de Mattoshof', coordinates: [4.712939, 52.009267], description: 'In de tuin van het voormalige Centraal Israëlitisch Tehuis bevindt zich nog het oorspronkelijke metaheerhuis, huis der reiniging, thans een monument voor de 390 omgebrachte Goudse joden.'},
+      {name: 'Joodse Poortje — Jeruzalemstraat 6', coordinates: [4.7129333, 52.0110667], description: 'Het Joodse Poortje in Gouda is een bakstenen herinneringsmonument in het Raoul Wallenbergplantsoen (aan de Jeruzalemstraat) ter nagedachtenis aan de meer dan 300 vermoorde Goudse Joden uit de Tweede Wereldoorlog. Oorspronkelijk vormde het de toegangspoort van de voormalige Joodse begraafplaats aan de Boelekade die in 1976 werd geruimd.', bold: ['Joodse Poortje', 'bakstenen herinneringsmonument in het Raoul Wallenbergplantsoen (aan de Jeruzalemstraat) ter nagedachtenis aan de meer dan 300 vermoorde Goudse Joden uit de Tweede Wereldoorlog']}
+    ];
+    var star = L.divIcon({className: 'gm-landmark-marker', iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -12], html: '<span aria-hidden="true">✡</span>'});
+    var landmarkMarkers = landmarks.map(function (landmark) {
+      var box = el('div'); box.className = 'gm-popup gm-landmark-popup';
+      box.appendChild(el('h3', landmark.name));
+      var description = el('p'); description.className = 'gm-landmark-description';
+      if (landmark.bold) {
+        var text = landmark.description, first = landmark.bold[0], second = landmark.bold[1];
+        var firstAt = text.indexOf(first), secondAt = text.indexOf(second);
+        description.appendChild(document.createTextNode(text.slice(0, firstAt)));
+        description.appendChild(el('strong', first));
+        description.appendChild(document.createTextNode(text.slice(firstAt + first.length, secondAt)));
+        description.appendChild(el('strong', second));
+        description.appendChild(document.createTextNode(text.slice(secondAt + second.length)));
+      } else description.textContent = landmark.description;
+      box.appendChild(description);
+      return L.marker([landmark.coordinates[1], landmark.coordinates[0]], {title: landmark.name, icon: star}).addTo(map).bindPopup(box, {maxWidth: 360, maxHeight: 400});
+    });
+    var allMarkers = markers.concat(landmarkMarkers);
+    if (allMarkers.length) map.fitBounds(L.featureGroup(allMarkers).getBounds(), {padding: [25, 25], maxZoom: 15});
     section.querySelectorAll('.gm-show').forEach(function (button) {
       button.addEventListener('click', function () {
         var marker = markers[Number(button.dataset.index)];
