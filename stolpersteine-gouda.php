@@ -2,16 +2,16 @@
 /**
  * Plugin Name: Stolpersteine Gouda Kaart
  * Description: Kaart en adressenlijst voor de Stolpersteine in Gouda. Gebruik [stolpersteine_gouda].
- * Version: 1.4.3
+ * Version: 1.4.4
  * License: GPL-2.0-or-later
  */
 if (!defined('ABSPATH')) { exit; }
 function gm_stolpersteine_assets() {
     $base = plugin_dir_url(__FILE__);
     wp_enqueue_style('gm-leaflet', $base . 'vendor/leaflet/leaflet.css', array(), '1.9.4');
-    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.4.3');
+    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.4.4');
     wp_enqueue_script('gm-leaflet', $base . 'vendor/leaflet/leaflet.js', array(), '1.9.4', true);
-    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.4.3', true);
+    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.4.4', true);
 }
 function gm_stolpersteine_page_assets() {
     global $post;
@@ -62,12 +62,13 @@ function gm_stolpersteine_map() {
     if ($features === null) {
         $locations_url = esc_url(plugins_url('locations.geojson', __FILE__));
         $pending_url = esc_url(plugins_url('pending.json', __FILE__));
-        return '<section class="gm-stolpersteine" data-locations-url="' . $locations_url . '" data-pending-url="' . $pending_url . '"><p>Kies een punt op de kaart voor de namen en levensgegevens. Hieronder staan alle adressen ook in een lijst.</p><div class="gm-map" aria-label="Kaart met Stolpersteine in Gouda"></div><p class="gm-map-note" hidden>De kaart kon niet worden geladen. Gebruik de adressenlijst hieronder.</p><p class="gm-data-error">De gegevens worden geladen…</p><h2>Adressen op de kaart</h2><div class="gm-addresses"></div></section>';
+        $script_url = esc_url(plugins_url('locations-data.js', __FILE__));
+        return '<section class="gm-stolpersteine" data-locations-url="' . $locations_url . '" data-pending-url="' . $pending_url . '" data-locations-script-url="' . $script_url . '"><p>Kies een punt op de kaart voor de namen en levensgegevens. Hieronder staan alle adressen ook in een lijst.</p><div class="gm-map" aria-label="Kaart met Stolpersteine in Gouda"></div><p class="gm-map-note" hidden>De kaart kon niet worden geladen. Gebruik de adressenlijst hieronder.</p><p class="gm-data-error">De gegevens worden geladen…</p><h2>Adressen op de kaart</h2><div class="gm-addresses"></div></section>';
     }
     if (!is_array($pending)) { $pending = array(); }
     ob_start();
     ?>
-    <section class="gm-stolpersteine" data-locations-url="<?php echo esc_url(plugins_url('locations.geojson', __FILE__)); ?>" data-pending-url="<?php echo esc_url(plugins_url('pending.json', __FILE__)); ?>">
+    <section class="gm-stolpersteine" data-locations-url="<?php echo esc_url(plugins_url('locations.geojson', __FILE__)); ?>" data-pending-url="<?php echo esc_url(plugins_url('pending.json', __FILE__)); ?>" data-locations-script-url="<?php echo esc_url(plugins_url('locations-data.js', __FILE__)); ?>">
       <p>Kies een punt op de kaart voor de namen en levensgegevens. Hieronder staan alle adressen ook in een lijst.</p>
       <div class="gm-map" aria-label="Kaart met Stolpersteine in Gouda"></div>
       <p class="gm-map-note" hidden>De kaart kon niet worden geladen. Gebruik de adressenlijst hieronder.</p>
