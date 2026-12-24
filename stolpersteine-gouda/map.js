@@ -34,11 +34,13 @@
         box.className = 'gm-popup';
         box.appendChild(element('h3', p.name));
         if (p.status.indexOf('Voorlopig') === 0) box.appendChild(element('p', 'Voorlopige positie bij nummer 12.'));
+        if (p.route) box.appendChild(link('Bekijk de routepagina', p.route));
         p.personen.forEach(function (person) {
           var li = element('li');
           li.appendChild(element('strong', person.naam));
           li.appendChild(element('div', 'Geboren ' + person.geboortedatum + ' te ' + person.geboren));
           li.appendChild(element('div', 'Overleden ' + person.overleden + ' te ' + person.plaats_overlijden));
+          if (person.verhaal) li.appendChild(link('Lees het verhaal', person.verhaal));
           if (person.afbeelding) {
             var photoLink = link('', person.afbeeldingsbron);
             var photo = element('img');
@@ -49,11 +51,9 @@
             photoLink.appendChild(element('span', 'Foto op Wikimedia Commons'));
             li.appendChild(photoLink);
           }
-          if (person.verhaal) li.appendChild(link('Lees het verhaal', person.verhaal));
           ul.appendChild(li);
         });
         box.appendChild(ul);
-        if (p.route) box.appendChild(link('Bekijk de routepagina', p.route));
         var xy = f.geometry.coordinates;
         if (p.status && p.status.indexOf('Straatindicatie') !== -1) box.appendChild(element('p', 'Kaartpunt is een indicatie op straatniveau.'));
         return L.marker([xy[1], xy[0]], {title: p.name, icon: square}).addTo(map).bindPopup(box, {maxWidth: 340, maxHeight: 350});
