@@ -21,11 +21,14 @@ function gm_stolpersteine_page_assets() {
 }
 add_action('wp_enqueue_scripts', 'gm_stolpersteine_page_assets');
 function gm_stolpersteine_read_json($filename) {
-    $path = plugin_dir_path(__FILE__) . $filename;
-    $contents = @file_get_contents($path);
-    $decoded = is_string($contents) ? json_decode($contents, true) : null;
-    if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
-        return $decoded;
+    $base = plugin_dir_path(__FILE__);
+    // Support both the flat plugin package and the earlier nested data layout.
+    foreach (array($base . $filename, $base . 'stolpersteine-gouda/' . $filename) as $path) {
+        $contents = @file_get_contents($path);
+        $decoded = is_string($contents) ? json_decode($contents, true) : null;
+        if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+            return $decoded;
+        }
     }
 
     // Some hosts restrict local file access for plugins. In that case, try the
