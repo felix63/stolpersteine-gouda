@@ -1,0 +1,35 @@
+Stolpersteine Gouda Kaart 1.3.0
+
+Plaatsen in WordPress
+1. Ga naar Plugins > Nieuwe plugin toevoegen > Plugin uploaden.
+2. Kies het zipbestand stolpersteine-gouda.zip, installeer en activeer.
+3. Maak een conceptpagina en voeg een shortcodeblok toe.
+4. Vul [stolpersteine_gouda] in en bekijk het voorbeeld.
+5. Controleer kaartpunten, namen en links op computer en telefoon.
+
+De adressenlijsten zijn per straat gegroepeerd. Open een straat om de
+huisnummers te zien en open een huisnummer voor de persoonsgegevens.
+Foto's van stenen staan bij de persoonsnamen, waar de Wikipedia-lijst
+een afbeelding beschikbaar stelt. De thumbnail verwijst naar Wikimedia
+Commons voor de bronvermelding.
+
+De kaart gebruikt OpenStreetMap-kaarttegels. Bij het laden van de kaart
+worden deze bij OpenStreetMap opgevraagd. Stem het gebruik hiervan af
+op het privacybeleid van de website.
+
+Gegevens
+locations.geojson bevat 123 kaartlocaties met 369 personen.
+pending.json bevat 12 adressen met 20 personen zonder bevestigde positie.
+Deze worden wel in de adressenlijst getoond. Groeneweg 12A heeft een
+voorlopige positie bij nummer 12, met een zichtbare vermelding.
+De gegevens zijn afkomstig uit het aangeleverde overzicht en de correcties.
+De kaart toont adrespunten of aangeleverde coördinaten. De precieze positie
+van de stenen in de stoep is niet overal vastgesteld.
+
+Bijwerken
+Een webbeheerder kan de twee gegevensbestanden bijwerken. GeoJSON gebruikt
+de volgorde lengtegraad, breedtegraad. Bewaar de bestaande veldnamen en
+de status bij elke locatie. Maak eerst een kopie van het pakket.
+
+Leaflet 1.9.4 is meegeleverd onder de BSD-2-Clause-licentie.
+De licentie staat in vendor/leaflet/LICENSE.
