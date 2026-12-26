@@ -127,7 +127,6 @@
       var xy = f.geometry.coordinates;
       if (p.status && p.status.indexOf('Straatindicatie') !== -1) box.appendChild(el('p', 'Kaartpunt is een indicatie op straatniveau.'));
       return L.marker([xy[1], xy[0]], {title: p.name, icon: square}).addTo(map).bindPopup(box, {
-        offset: L.point(-210, -10),
         maxWidth: 420,
         maxHeight: Math.min(Math.round(window.innerHeight * 0.72), 640),
         autoPan: true,
@@ -156,7 +155,6 @@
       } else description.textContent = landmark.description;
       box.appendChild(description);
       return L.marker([landmark.coordinates[1], landmark.coordinates[0]], {title: landmark.name, icon: star}).addTo(map).bindPopup(box, {
-        offset: L.point(-210, -10),
         maxWidth: 420,
         maxHeight: Math.min(Math.round(window.innerHeight * 0.72), 640),
         autoPan: true,
