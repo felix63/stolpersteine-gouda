@@ -10,6 +10,25 @@
     parent.appendChild(a);
     return a;
   }
+  function addScrollHints(box) {
+    var content = el('div'), up = el('button', '⌃'), down = el('button', '⌄');
+    content.className = 'gm-popup-scroll';
+    while (box.firstChild) content.appendChild(box.firstChild);
+    up.type = down.type = 'button';
+    up.className = 'gm-scroll-hint gm-scroll-up';
+    down.className = 'gm-scroll-hint gm-scroll-down';
+    up.setAttribute('aria-label', 'Omhoog scrollen');
+    down.setAttribute('aria-label', 'Omlaag scrollen');
+    box.appendChild(content); box.appendChild(up); box.appendChild(down);
+    function update() {
+      up.hidden = content.scrollTop <= 2;
+      down.hidden = content.scrollTop + content.clientHeight >= content.scrollHeight - 2;
+    }
+    up.addEventListener('click', function () { content.scrollBy({top: -150, behavior: 'smooth'}); });
+    down.addEventListener('click', function () { content.scrollBy({top: 150, behavior: 'smooth'}); });
+    content.addEventListener('scroll', update);
+    requestAnimationFrame(update);
+  }
   function renderPerson(parent, person) {
     var li = el('li'), row = el('div'), name = el('strong', person.naam || '');
     row.className = 'gm-person-row';
@@ -126,9 +145,10 @@
       box.appendChild(ul);
       var xy = f.geometry.coordinates;
       if (p.status && p.status.indexOf('Straatindicatie') !== -1) box.appendChild(el('p', 'Kaartpunt is een indicatie op straatniveau.'));
+      addScrollHints(box);
       return L.marker([xy[1], xy[0]], {title: p.name, icon: square}).addTo(map).bindPopup(box, {
         maxWidth: 420,
-        maxHeight: Math.min(Math.round(window.innerHeight * 0.72), 640),
+        maxHeight: 400,
         autoPan: true,
         autoPanPadding: [28, 28],
         keepInView: true
@@ -154,9 +174,10 @@
         description.appendChild(document.createTextNode(text.slice(secondAt + second.length)));
       } else description.textContent = landmark.description;
       box.appendChild(description);
+      addScrollHints(box);
       return L.marker([landmark.coordinates[1], landmark.coordinates[0]], {title: landmark.name, icon: star}).addTo(map).bindPopup(box, {
         maxWidth: 420,
-        maxHeight: Math.min(Math.round(window.innerHeight * 0.72), 640),
+        maxHeight: 400,
         autoPan: true,
         autoPanPadding: [28, 28],
         keepInView: true
