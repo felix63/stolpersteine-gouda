@@ -1,4 +1,4 @@
-.gm-stolpersteine .gm-map {height: min(65vh, 570px); min-height: 340px; width: 100%; background: #e8e5df; z-index: 0;}
+.gm-stolpersteine .gm-map {height: min(65vh, 570px); min-height: 340px; width: 95vw; max-width: 95vw; position: relative; left: 50%; transform: translateX(-50%); background: #e8e5df; z-index: 0;}
 .gm-stolpersteine .gm-map {margin-bottom: 2rem;}
 .gm-stolpersteine .gm-addresses details {border-bottom: 1px solid #ccc; padding: .7rem 0;}
 .gm-stolpersteine summary {cursor: pointer; font-weight: 600; font-size: .9rem;}
