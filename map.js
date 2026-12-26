@@ -168,8 +168,8 @@
       var dataNode = section.querySelector('.gm-map-data'), features;
       try { features = dataNode ? JSON.parse(dataNode.textContent) : null; } catch (e) { features = null; }
       if (Array.isArray(features)) {
-        renderList(section, features, false);
-        initialize(section, features, []);
+        if (section.dataset.display !== 'map') renderList(section, features, false);
+        if (section.dataset.display !== 'list') initialize(section, features, []);
         return;
       }
       var source = document.createElement('script');
@@ -177,8 +177,8 @@
       source.onload = function () {
         var data = window.gmStolpersteineData;
         if (!data || !Array.isArray(data.features)) { source.onerror(); return; }
-        renderList(section, data.features, false);
-        initialize(section, data.features, []);
+        if (section.dataset.display !== 'map') renderList(section, data.features, false);
+        if (section.dataset.display !== 'list') initialize(section, data.features, []);
       };
       source.onerror = function () {
         var note = section.querySelector('.gm-data-error');
