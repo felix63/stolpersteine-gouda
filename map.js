@@ -126,7 +126,13 @@
       box.appendChild(ul);
       var xy = f.geometry.coordinates;
       if (p.status && p.status.indexOf('Straatindicatie') !== -1) box.appendChild(el('p', 'Kaartpunt is een indicatie op straatniveau.'));
-      return L.marker([xy[1], xy[0]], {title: p.name, icon: square}).addTo(map).bindPopup(box, {maxWidth: 340, maxHeight: 350});
+      return L.marker([xy[1], xy[0]], {title: p.name, icon: square}).addTo(map).bindPopup(box, {
+        maxWidth: 420,
+        maxHeight: Math.min(Math.round(window.innerHeight * 0.72), 640),
+        autoPan: true,
+        autoPanPadding: [28, 28],
+        keepInView: true
+      });
     });
     var landmarks = [
       {name: 'Voormalige synagoge — Turfmarkt 23', coordinates: [4.70821, 52.01193], description: 'In 1798 kocht de joodse gemeente Gouda een voormalige doopsgezinde schuilkerk en richtte die in als synagoge.\nOmdat het gebouw bouwvallig was, werd met ingezameld geld een nieuwe synagoge gebouwd.\nDeze synagoge aan de Turfmarkt werd op 14 september 1827 ingewijd. Na een eeuw van bloei vierde de gemeente in 1927 het jubileum in een gerestaureerd gebouw. Na de oorlog verkocht de joodse gemeente de synagoge aan de Vrije Evangelische Gemeente.'},
@@ -148,7 +154,13 @@
         description.appendChild(document.createTextNode(text.slice(secondAt + second.length)));
       } else description.textContent = landmark.description;
       box.appendChild(description);
-      return L.marker([landmark.coordinates[1], landmark.coordinates[0]], {title: landmark.name, icon: star}).addTo(map).bindPopup(box, {maxWidth: 360, maxHeight: 400});
+      return L.marker([landmark.coordinates[1], landmark.coordinates[0]], {title: landmark.name, icon: star}).addTo(map).bindPopup(box, {
+        maxWidth: 420,
+        maxHeight: Math.min(Math.round(window.innerHeight * 0.72), 640),
+        autoPan: true,
+        autoPanPadding: [28, 28],
+        keepInView: true
+      });
     });
     var allMarkers = markers.concat(landmarkMarkers);
     if (allMarkers.length) map.fitBounds(L.featureGroup(allMarkers).getBounds(), {padding: [25, 25], maxZoom: 15});
