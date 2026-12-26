@@ -2,16 +2,16 @@
 /**
  * Plugin Name: Stolpersteine Gouda Kaart
  * Description: Kaart en adressenlijst voor de Stolpersteine in Gouda. Gebruik [stolpersteine_gouda].
- * Version: 1.5.1
+ * Version: 1.5.2
  * License: GPL-2.0-or-later
  */
 if (!defined('ABSPATH')) { exit; }
 function gm_stolpersteine_assets() {
     $base = plugin_dir_url(__FILE__);
     wp_enqueue_style('gm-leaflet', $base . 'vendor/leaflet/leaflet.css', array(), '1.9.4');
-    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.5.1');
+    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.5.2');
     wp_enqueue_script('gm-leaflet', $base . 'vendor/leaflet/leaflet.js', array(), '1.9.4', true);
-    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.5.1', true);
+    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.5.2', true);
 }
 function gm_stolpersteine_page_assets() {
     global $post;
@@ -73,7 +73,7 @@ function gm_stolpersteine_render($mode) {
           <?php if ($mode === 'all') : ?><p>Kies een punt op de kaart voor de namen en levensgegevens of kies een adres uit onderstaande lijst.</p><hr class="gm-intro-rule"><?php endif; ?>
           <?php if ($show_map) : ?><div class="gm-map" aria-label="Kaart met Stolpersteine in Gouda"></div><p class="gm-map-note" hidden>De kaart kon niet worden geladen.</p><?php endif; ?>
           <?php if ($mode !== 'map') : ?><p class="gm-data-error">De gegevens worden geladen…</p><?php endif; ?>
-          <?php if ($show_list) : ?><h2>Adressen op de kaart</h2><div class="gm-addresses"></div><?php endif; ?>
+          <?php if ($show_list) : ?><?php if ($mode !== 'list') : ?><h2>Adressen op de kaart</h2><?php endif; ?><div class="gm-addresses"></div><?php endif; ?>
         </section>
         <?php return ob_get_clean();
     }
@@ -93,7 +93,7 @@ function gm_stolpersteine_render($mode) {
       <script type="application/json" class="gm-map-data"><?php echo wp_json_encode($features, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
     <?php endif; ?>
     <?php if ($show_list) : ?>
-      <h2>Adressen op de kaart</h2>
+      <?php if ($mode !== 'list') : ?><h2>Adressen op de kaart</h2><?php endif; ?>
       <div class="gm-addresses">
     <?php gm_stolpersteine_grouped_list($features, false); ?>
       </div>
