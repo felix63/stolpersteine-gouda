@@ -151,7 +151,7 @@
       var p = f.properties, box = el('div'), ul = el('ul');
       box.className = 'gm-popup';
       ul.className = 'gm-people';
-      box.appendChild(el('h3', p.name));
+      box.appendChild(el('h3', p.name + ' (' + ((p.personen || []).length) + ')'));
       if (p.status && p.status.indexOf('Voorlopig') === 0) box.appendChild(el('p', 'Voorlopige positie bij nummer 12.'));
       if (p.route) addLink(box, 'Bekijk de routepagina', p.route);
       (p.personen || []).forEach(function (person) { renderPerson(ul, person); });
