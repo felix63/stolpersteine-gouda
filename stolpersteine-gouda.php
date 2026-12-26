@@ -2,20 +2,20 @@
 /**
  * Plugin Name: Stolpersteine Gouda Kaart
  * Description: Kaart en adressenlijst voor de Stolpersteine in Gouda. Gebruik [stolpersteine_gouda].
- * Version: 1.4.7
+ * Version: 1.5.0
  * License: GPL-2.0-or-later
  */
 if (!defined('ABSPATH')) { exit; }
 function gm_stolpersteine_assets() {
     $base = plugin_dir_url(__FILE__);
     wp_enqueue_style('gm-leaflet', $base . 'vendor/leaflet/leaflet.css', array(), '1.9.4');
-    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.4.7');
+    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.5.0');
     wp_enqueue_script('gm-leaflet', $base . 'vendor/leaflet/leaflet.js', array(), '1.9.4', true);
-    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.4.7', true);
+    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.5.0', true);
 }
 function gm_stolpersteine_page_assets() {
     global $post;
-    if ($post && isset($post->post_content) && has_shortcode($post->post_content, 'stolpersteine_gouda')) {
+    if ($post && isset($post->post_content) && (has_shortcode($post->post_content, 'stolpersteine_gouda') || has_shortcode($post->post_content, 'stolpersteine_kaart') || has_shortcode($post->post_content, 'stolpersteine_lijst'))) {
         gm_stolpersteine_assets();
     }
 }
@@ -54,8 +54,13 @@ function gm_stolpersteine_read_json($filename) {
     $decoded = json_decode(wp_remote_retrieve_body($response), true);
     return (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) ? $decoded : null;
 }
-function gm_stolpersteine_map() {
+function gm_stolpersteine_map() { return gm_stolpersteine_render('all'); }
+function gm_stolpersteine_map_only() { return gm_stolpersteine_render('map'); }
+function gm_stolpersteine_list_only() { return gm_stolpersteine_render('list'); }
+function gm_stolpersteine_render($mode) {
     gm_stolpersteine_assets();
+    $show_map = ($mode === 'all' || $mode === 'map');
+    $show_list = ($mode === 'all' || $mode === 'list');
     $data = gm_stolpersteine_read_json('locations.geojson');
     $pending = gm_stolpersteine_read_json('pending.json');
     $features = (is_array($data) && isset($data['features']) && is_array($data['features'])) ? $data['features'] : null;
@@ -63,17 +68,31 @@ function gm_stolpersteine_map() {
         $locations_url = esc_url(plugins_url('locations.geojson', __FILE__));
         $pending_url = esc_url(plugins_url('pending.json', __FILE__));
         $script_url = esc_url(plugins_url('locations-data.js', __FILE__));
-        return '<section class="gm-stolpersteine" data-locations-url="' . $locations_url . '" data-pending-url="' . $pending_url . '" data-locations-script-url="' . $script_url . '"><p>Kies een punt op de kaart voor de namen en levensgegevens of kies een adres uit onderstaande lijst.</p><hr class="gm-intro-rule"><div class="gm-map" aria-label="Kaart met Stolpersteine in Gouda"></div><p class="gm-map-note" hidden>De kaart kon niet worden geladen. Gebruik de adressenlijst hieronder.</p><p class="gm-data-error">De gegevens worden geladen…</p><h2>Adressen op de kaart</h2><div class="gm-addresses"></div></section>';
+        ob_start(); ?>
+        <section class="gm-stolpersteine gm-<?php echo esc_attr($mode); ?>-only" data-display="<?php echo esc_attr($mode); ?>" data-locations-url="<?php echo esc_url(plugins_url('locations.geojson', __FILE__)); ?>" data-pending-url="<?php echo esc_url(plugins_url('pending.json', __FILE__)); ?>" data-locations-script-url="<?php echo esc_url(plugins_url('locations-data.js', __FILE__)); ?>">
+          <?php if ($mode === 'all') : ?><p>Kies een punt op de kaart voor de namen en levensgegevens of kies een adres uit onderstaande lijst.</p><hr class="gm-intro-rule"><?php endif; ?>
+          <?php if ($show_map) : ?><div class="gm-map" aria-label="Kaart met Stolpersteine in Gouda"></div><p class="gm-map-note" hidden>De kaart kon niet worden geladen.</p><?php endif; ?>
+          <p class="gm-data-error">De gegevens worden geladen…</p>
+          <?php if ($show_list) : ?><h2>Adressen op de kaart</h2><div class="gm-addresses"></div><?php endif; ?>
+        </section>
+        <?php return ob_get_clean();
     }
     if (!is_array($pending)) { $pending = array(); }
     ob_start();
     ?>
-    <section class="gm-stolpersteine" data-locations-url="<?php echo esc_url(plugins_url('locations.geojson', __FILE__)); ?>" data-pending-url="<?php echo esc_url(plugins_url('pending.json', __FILE__)); ?>" data-locations-script-url="<?php echo esc_url(plugins_url('locations-data.js', __FILE__)); ?>">
+    <section class="gm-stolpersteine gm-<?php echo esc_attr($mode); ?>-only" data-display="<?php echo esc_attr($mode); ?>" data-locations-url="<?php echo esc_url(plugins_url('locations.geojson', __FILE__)); ?>" data-pending-url="<?php echo esc_url(plugins_url('pending.json', __FILE__)); ?>" data-locations-script-url="<?php echo esc_url(plugins_url('locations-data.js', __FILE__)); ?>">
+    <?php if ($mode === 'all') : ?>
       <p>Kies een punt op de kaart voor de namen en levensgegevens of kies een adres uit onderstaande lijst.</p>
       <hr class="gm-intro-rule">
+    <?php endif; ?>
+    <?php if ($show_map) : ?>
       <div class="gm-map" aria-label="Kaart met Stolpersteine in Gouda"></div>
       <p class="gm-map-note" hidden>De kaart kon niet worden geladen. Gebruik de adressenlijst hieronder.</p>
+    <?php endif; ?>
+    <?php if ($show_map) : ?>
       <script type="application/json" class="gm-map-data"><?php echo wp_json_encode($features, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
+    <?php endif; ?>
+    <?php if ($show_list) : ?>
       <h2>Adressen op de kaart</h2>
       <div class="gm-addresses">
     <?php gm_stolpersteine_grouped_list($features, false); ?>
@@ -84,6 +103,7 @@ function gm_stolpersteine_map() {
       <?php gm_stolpersteine_grouped_list($pending, true); ?>
       </div>
       <?php endif; ?>
+    <?php endif; ?>
     </section>
     <?php
     return ob_get_clean();
@@ -150,3 +170,5 @@ function gm_stolpersteine_people($people, $route) {
     if ($route) { echo '<p><a href="' . esc_url($route) . '">Bekijk de routepagina</a></p>'; }
 }
 add_shortcode('stolpersteine_gouda', 'gm_stolpersteine_map');
+add_shortcode('stolpersteine_kaart', 'gm_stolpersteine_map_only');
+add_shortcode('stolpersteine_lijst', 'gm_stolpersteine_list_only');
