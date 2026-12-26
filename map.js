@@ -10,6 +10,19 @@
     parent.appendChild(a);
     return a;
   }
+  function originalImageUrl(url) {
+    try {
+      var parsed = new URL(url, window.location.href);
+      if (parsed.hostname !== 'thumb.wikimedia.org' || parsed.pathname.indexOf('/commons/thumb/') === -1) return url;
+      parsed.hostname = 'upload.wikimedia.org';
+      parsed.pathname = parsed.pathname.replace('/commons/thumb/', '/commons/');
+      var parts = parsed.pathname.split('/');
+      parts.pop();
+      parsed.pathname = parts.join('/');
+      parsed.search = '';
+      return parsed.href;
+    } catch (e) { return url; }
+  }
   function addScrollHints(box) {
     var content = el('div'), up = el('button', '⌃'), down = el('button', '⌄');
     content.className = 'gm-popup-scroll';
@@ -36,7 +49,7 @@
     if (person.afbeelding) {
       var photoLink = el('a');
       photoLink.className = 'gm-person-photo';
-      photoLink.href = person.afbeelding;
+      photoLink.href = originalImageUrl(person.afbeelding);
       photoLink.target = '_blank';
       photoLink.rel = 'noopener';
       photoLink.style.cssText = 'float: right; margin-left: 15px; margin-bottom: 10px;';
