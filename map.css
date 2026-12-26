@@ -25,4 +25,9 @@
 .gm-landmark-marker {background: transparent; border: 0;}
 .gm-landmark-marker span {display: block; color: #d7ad47; font-size: 23px; line-height: 24px; text-shadow: -1px -1px #222, 1px -1px #222, -1px 1px #222, 1px 1px #222;}
 .gm-landmark-description {white-space: pre-line;}
+.gm-popup-scroll {max-height: 360px; overflow-y: auto; padding-right: 1.2rem; scrollbar-width: thin;}
+.gm-scroll-hint {position: absolute; right: 2px; z-index: 3; border: 0; padding: 0 3px; color: #999; background: rgba(255,255,255,.82); font-size: 19px; line-height: 20px; cursor: pointer;}
+.gm-scroll-up {top: 30px;}
+.gm-scroll-down {bottom: 8px;}
+.gm-scroll-hint[hidden] {display: none;}
 .gm-stolpersteine .gm-show {margin-top: .6rem; cursor: pointer;}
