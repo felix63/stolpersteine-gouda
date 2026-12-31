@@ -10,6 +10,22 @@
     parent.appendChild(a);
     return a;
   }
+  function coordinatesFor(feature) {
+    var value = feature.properties && feature.properties.locatie;
+    if (typeof value === 'string') {
+      var decimals = value.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)(?:\s*,\s*[-+]?\d+(?:\.\d+)?)?\s*$/);
+      if (decimals) return [Number(decimals[2]), Number(decimals[1])];
+      var dms = value.match(/(\d+)\s*[°º]\s*(\d+)\s*['′]\s*([\d.]+)\s*["″]?\s*([NS]).*?(\d+)\s*[°º]\s*(\d+)\s*['′]\s*([\d.]+)\s*["″]?\s*([EW])/i);
+      if (dms) {
+        var lat = Number(dms[1]) + Number(dms[2]) / 60 + Number(dms[3]) / 3600;
+        var lon = Number(dms[5]) + Number(dms[6]) / 60 + Number(dms[7]) / 3600;
+        if (dms[4].toUpperCase() === 'S') lat = -lat;
+        if (dms[8].toUpperCase() === 'W') lon = -lon;
+        return [lon, lat];
+      }
+    }
+    return feature.geometry.coordinates;
+  }
   function originalImageUrl(url) {
     try {
       var parsed = new URL(url, window.location.href);
@@ -156,7 +172,7 @@
       if (p.route) addLink(box, 'Bekijk de routepagina', p.route);
       (p.personen || []).forEach(function (person) { renderPerson(ul, person); });
       box.appendChild(ul);
-      var xy = f.geometry.coordinates;
+      var xy = coordinatesFor(f);
       if (p.status && p.status.indexOf('Straatindicatie') !== -1) box.appendChild(el('p', 'Kaartpunt is een indicatie op straatniveau.'));
       addScrollHints(box);
       return L.marker([xy[1], xy[0]], {title: p.name, icon: square}).addTo(map).bindPopup(box, {
