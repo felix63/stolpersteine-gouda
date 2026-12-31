@@ -32,7 +32,6 @@
 .gm-scroll-hint[hidden] {display: none;}
 .gm-stolpersteine .gm-show {margin-top: .6rem; cursor: pointer;}
 .gm-stolpersteine-search {margin: 1rem 0;}
-.gm-stolpersteine-search h2 {margin: 0 0 .6rem;}
 .gm-name-search {display: flex; flex-wrap: wrap; align-items: end; gap: .55rem;}
 .gm-name-search label {display: flex; flex-direction: column; gap: .25rem;}
 .gm-name-search input {min-width: 15rem;}
