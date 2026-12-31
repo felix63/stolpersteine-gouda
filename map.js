@@ -98,11 +98,18 @@
     var groups = Object.create(null), order = [];
     features.forEach(function (feature, index) {
       var p = feature.properties || feature;
-      var match = (p.name || '').trim().match(/^(.*?)(?:\s+(\d+[a-zA-Z]?(?:[-/]\w+)?))$/);
+      var address = (p.name || '').trim();
+      var match = address.match(/^(.*?)(?:\s+(\d+\s*[a-zA-Z]?(?:[-/]\w+)?))(?:,\s*.*)?$/);
       var street = match ? match[1].trim() : p.name;
       var key = street.toLocaleLowerCase();
       if (!groups[key]) { groups[key] = {street: street, items: []}; order.push(key); }
-      groups[key].items.push({p: p, index: index});
+      var group = groups[key], addressKey = address.toLocaleLowerCase().replace(/\s+/g, ' ');
+      var item = group.items.find(function (existing) { return existing.key === addressKey; });
+      if (item) {
+        item.p.personen = (item.p.personen || []).concat(p.personen || []);
+      } else {
+        group.items.push({p: Object.assign({}, p), index: index, key: addressKey});
+      }
     });
     order.sort(function (a, b) { return groups[a].street.localeCompare(groups[b].street, 'nl'); });
     order.forEach(function (key) {
@@ -124,8 +131,7 @@
       } else {
         outer = document.createElement('details');
         outer.className = 'gm-street';
-        var addressCount = group.items.reduce(function (total, item) { return total + Math.max(1, (item.p.personen || []).length); }, 0);
-        outer.appendChild(el('summary', group.street + ' (' + addressCount + ')'));
+        outer.appendChild(el('summary', group.street + ' (' + group.items.length + ')'));
         group.items.forEach(function (item) {
           var house = document.createElement('details');
           house.className = 'gm-house';
