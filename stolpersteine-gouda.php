@@ -2,16 +2,16 @@
 /**
  * Plugin Name: Stolpersteine Gouda Kaart
  * Description: Kaart en adressenlijst voor de Stolpersteine in Gouda. Gebruik [stolpersteine_gouda].
- * Version: 1.7.5
+ * Version: 1.7.6
  * License: GPL-2.0-or-later
  */
 if (!defined('ABSPATH')) { exit; }
 function gm_stolpersteine_assets() {
     $base = plugin_dir_url(__FILE__);
     wp_enqueue_style('gm-leaflet', $base . 'vendor/leaflet/leaflet.css', array(), '1.9.4');
-    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.7.5');
+    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.7.6');
     wp_enqueue_script('gm-leaflet', $base . 'vendor/leaflet/leaflet.js', array(), '1.9.4', true);
-    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.7.5', true);
+    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.7.6', true);
 }
 function gm_stolpersteine_page_assets() {
     global $post;
@@ -61,10 +61,10 @@ function gm_stolpersteine_search() {
     gm_stolpersteine_assets();
     ob_start(); ?>
     <section class="gm-stolpersteine-search">
-      <h2>Zoeken op naam</h2>
       <form class="gm-name-search" role="search">
         <label>Naam: <input type="search" name="naam" autocomplete="off" required></label>
         <button type="submit">Zoek</button>
+        <button type="button" class="gm-search-next" hidden>Volgende</button>
       </form>
       <p class="gm-search-status" role="status" aria-live="polite"></p>
     </section>
