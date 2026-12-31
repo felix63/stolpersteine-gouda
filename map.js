@@ -234,35 +234,46 @@
   }
   function start() {
     document.querySelectorAll('.gm-stolpersteine-search .gm-name-search').forEach(function (form) {
+      var next = form.querySelector('.gm-search-next');
       form.addEventListener('submit', function (event) {
         event.preventDefault();
         var input = form.querySelector('input[name="naam"]');
         var status = form.parentNode.querySelector('.gm-search-status');
         var query = normalizeName(input ? input.value : '');
-        if (!query) { if (status) status.textContent = 'Vul een naam in.'; return; }
+        if (!query) { if (status) status.textContent = 'Vul een naam in.'; next.hidden = true; return; }
         var mapSection = Array.prototype.find.call(document.querySelectorAll('.gm-stolpersteine'), function (candidate) {
           return candidate.gmMapState && candidate.gmMapState.markers.length;
         });
-        if (!mapSection) { if (status) status.textContent = 'Er staat geen geladen kaart op deze pagina.'; return; }
+        if (!mapSection) { if (status) status.textContent = 'Er staat geen geladen kaart op deze pagina.'; next.hidden = true; return; }
         var state = mapSection.gmMapState, best = null;
+        var matches = [];
         state.features.forEach(function (feature, index) {
           var people = feature.properties && feature.properties.personen || [];
           people.forEach(function (person) {
             var score = nameSimilarity(query, normalizeName(person.naam || ''));
-            if (!best || score > best.score) best = {score: score, feature: feature, index: index, person: person};
+            var candidate = {score: score, feature: feature, index: index, person: person};
+            matches.push(candidate);
+            if (!best || score > best.score) best = candidate;
           });
         });
         if (!best || best.score < 0.42) {
           if (status) status.textContent = 'Geen passende naam gevonden.';
+          next.hidden = true;
           return;
         }
-        var marker = state.markers[best.index];
-        if (!marker) { if (status) status.textContent = 'De kaartlocatie kon niet worden getoond.'; return; }
-        state.mapSection = mapSection;
-        mapSection.querySelector('.gm-map').scrollIntoView({behavior: 'smooth', block: 'center'});
-        state.map.setView(marker.getLatLng(), 17);
-        marker.openPopup();
-        if (status) status.textContent = 'Gevonden: ' + best.feature.properties.name + ' — ' + best.person.naam + '.';
+        matches = matches.filter(function (candidate) { return candidate.score >= Math.max(0.42, best.score - 0.12); });
+        matches.sort(function (a, b) { return b.score - a.score; });
+        form.gmSearchMatches = matches;
+        form.gmSearchIndex = 0;
+        form.gmSearchMap = mapSection;
+        next.hidden = matches.length < 2;
+        showSearchMatch(form, status, 0);
+      });
+      next.addEventListener('click', function () {
+        var status = form.parentNode.querySelector('.gm-search-status');
+        if (!form.gmSearchMatches || form.gmSearchMatches.length < 2) return;
+        form.gmSearchIndex = (form.gmSearchIndex + 1) % form.gmSearchMatches.length;
+        showSearchMatch(form, status, form.gmSearchIndex);
       });
     });
     document.querySelectorAll('.gm-stolpersteine').forEach(function (section) {
@@ -289,6 +300,15 @@
       };
       document.head.appendChild(source);
     });
+  }
+  function showSearchMatch(form, status, index) {
+    var match = form.gmSearchMatches[index], state = form.gmSearchMap.gmMapState;
+    var marker = state.markers[match.index];
+    if (!marker) { if (status) status.textContent = 'De kaartlocatie kon niet worden getoond.'; return; }
+    form.gmSearchMap.querySelector('.gm-map').scrollIntoView({behavior: 'smooth', block: 'center'});
+    state.map.setView(marker.getLatLng(), 17);
+    marker.openPopup();
+    if (status) status.textContent = 'Passende naam (' + (index + 1) + ' van ' + form.gmSearchMatches.length + '): ' + match.feature.properties.name + ' — ' + match.person.naam + '.';
   }
   function normalizeName(value) {
     return String(value || '').toLocaleLowerCase('nl').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
