@@ -190,6 +190,7 @@
         keepInView: true
       });
     });
+    section.gmMapState = {features: features, markers: markers, map: map};
     var landmarks = [
       {name: 'Voormalige synagoge — Turfmarkt 23', coordinates: [4.70821, 52.01193], description: 'In 1798 kocht de joodse gemeente Gouda een voormalige doopsgezinde schuilkerk en richtte die in als synagoge.\nOmdat het gebouw bouwvallig was, werd met ingezameld geld een nieuwe synagoge gebouwd.\nDeze synagoge aan de Turfmarkt werd op 14 september 1827 ingewijd. Na een eeuw van bloei vierde de gemeente in 1927 het jubileum in een gerestaureerd gebouw. Na de oorlog verkocht de joodse gemeente de synagoge aan de Vrije Evangelische Gemeente.'},
       {name: 'Metaheerhuis — Teixeira de Mattoshof', coordinates: [4.712939, 52.009267], description: 'In de tuin van het voormalige Centraal Israëlitisch Tehuis bevindt zich nog het oorspronkelijke metaheerhuis, huis der reiniging, thans een monument voor de 390 omgebrachte Goudse joden.'},
@@ -232,6 +233,38 @@
     });
   }
   function start() {
+    document.querySelectorAll('.gm-stolpersteine-search .gm-name-search').forEach(function (form) {
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var input = form.querySelector('input[name="naam"]');
+        var status = form.parentNode.querySelector('.gm-search-status');
+        var query = normalizeName(input ? input.value : '');
+        if (!query) { if (status) status.textContent = 'Vul een naam in.'; return; }
+        var mapSection = Array.prototype.find.call(document.querySelectorAll('.gm-stolpersteine'), function (candidate) {
+          return candidate.gmMapState && candidate.gmMapState.markers.length;
+        });
+        if (!mapSection) { if (status) status.textContent = 'Er staat geen geladen kaart op deze pagina.'; return; }
+        var state = mapSection.gmMapState, best = null;
+        state.features.forEach(function (feature, index) {
+          var people = feature.properties && feature.properties.personen || [];
+          people.forEach(function (person) {
+            var score = nameSimilarity(query, normalizeName(person.naam || ''));
+            if (!best || score > best.score) best = {score: score, feature: feature, index: index, person: person};
+          });
+        });
+        if (!best || best.score < 0.42) {
+          if (status) status.textContent = 'Geen passende naam gevonden.';
+          return;
+        }
+        var marker = state.markers[best.index];
+        if (!marker) { if (status) status.textContent = 'De kaartlocatie kon niet worden getoond.'; return; }
+        state.mapSection = mapSection;
+        mapSection.querySelector('.gm-map').scrollIntoView({behavior: 'smooth', block: 'center'});
+        state.map.setView(marker.getLatLng(), 17);
+        marker.openPopup();
+        if (status) status.textContent = 'Gevonden: ' + best.feature.properties.name + ' — ' + best.person.naam + '.';
+      });
+    });
     document.querySelectorAll('.gm-stolpersteine').forEach(function (section) {
       if (section.dataset.ready) return;
       section.dataset.ready = '1';
@@ -245,7 +278,7 @@
       var source = document.createElement('script');
       source.src = section.dataset.locationsScriptUrl;
       source.onload = function () {
-        var data = window.gmStolpersteineData;
+        var data = window.gmStolpersteineData || window.GM_STOLPERSTEINE_DATA;
         if (!data || !Array.isArray(data.features)) { source.onerror(); return; }
         if (section.dataset.display !== 'map') renderList(section, data.features, false);
         if (section.dataset.display !== 'list') initialize(section, data.features, []);
@@ -256,6 +289,28 @@
       };
       document.head.appendChild(source);
     });
+  }
+  function normalizeName(value) {
+    return String(value || '').toLocaleLowerCase('nl').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+  }
+  function editSimilarity(a, b) {
+    if (!a || !b) return 0;
+    var previous = [], current = [], i, j;
+    for (j = 0; j <= b.length; j++) previous[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      current[0] = i;
+      for (j = 1; j <= b.length; j++) current[j] = Math.min(current[j - 1] + 1, previous[j] + 1, previous[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      previous = current;
+      current = [];
+    }
+    return 1 - previous[b.length] / Math.max(a.length, b.length);
+  }
+  function nameSimilarity(query, name) {
+    var queryTokens = query.split(' '), nameTokens = name.split(' ');
+    var tokenScore = queryTokens.reduce(function (total, token) {
+      return total + Math.max.apply(null, nameTokens.map(function (candidate) { return editSimilarity(token, candidate); }));
+    }, 0) / queryTokens.length;
+    return editSimilarity(query, name) * 0.55 + tokenScore * 0.45;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
