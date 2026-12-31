@@ -2,16 +2,16 @@
 /**
  * Plugin Name: Stolpersteine Gouda Kaart
  * Description: Kaart en adressenlijst voor de Stolpersteine in Gouda. Gebruik [stolpersteine_gouda].
- * Version: 1.7.0
+ * Version: 1.7.1
  * License: GPL-2.0-or-later
  */
 if (!defined('ABSPATH')) { exit; }
 function gm_stolpersteine_assets() {
     $base = plugin_dir_url(__FILE__);
     wp_enqueue_style('gm-leaflet', $base . 'vendor/leaflet/leaflet.css', array(), '1.9.4');
-    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.7.0');
+    wp_enqueue_style('gm-stolpersteine', $base . 'map.css', array('gm-leaflet'), '1.7.1');
     wp_enqueue_script('gm-leaflet', $base . 'vendor/leaflet/leaflet.js', array(), '1.9.4', true);
-    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.7.0', true);
+    wp_enqueue_script('gm-stolpersteine', $base . 'map.js', array('gm-leaflet'), '1.7.1', true);
 }
 function gm_stolpersteine_page_assets() {
     global $post;
@@ -113,14 +113,25 @@ function gm_stolpersteine_grouped_list($items, $pending) {
     foreach ($items as $index => $item) {
         $p = $pending ? $item : $item['properties'];
         $address = $pending ? $p['name'] : $p['name'];
-        if (preg_match('/^(.*?)(?:\s+(\d+\s*[a-zA-Z]?(?:[-/]\w+)?))$/u', $address, $m)) {
+        if (preg_match('/^(.*?)(?:\s+(\d+\s*[a-zA-Z]?(?:[-\/]\w+)?))(?:,\s*.*)?$/u', $address, $m)) {
             $street = trim($m[1]);
         } else {
             $street = $address;
         }
         $key = strtolower($street);
         if (!isset($groups[$key])) { $groups[$key] = array('street' => $street, 'items' => array()); }
-        $groups[$key]['items'][] = array('index' => $index, 'data' => $p, 'pending' => $pending);
+        $address_key = strtolower(preg_replace('/\s+/', ' ', trim($address)));
+        $existing = null;
+        foreach ($groups[$key]['items'] as $item_key => $group_item) {
+            if ($group_item['address_key'] === $address_key) { $existing = $item_key; break; }
+        }
+        if ($existing !== null) {
+            $groups[$key]['items'][$existing]['data']['personen'] = array_merge(
+                $groups[$key]['items'][$existing]['data']['personen'], $p['personen']
+            );
+        } else {
+            $groups[$key]['items'][] = array('index' => $index, 'data' => $p, 'pending' => $pending, 'address_key' => $address_key);
+        }
     }
     uasort($groups, function($a, $b) { return strnatcasecmp($a['street'], $b['street']); });
     foreach ($groups as $group) {
@@ -134,9 +145,7 @@ function gm_stolpersteine_grouped_list($items, $pending) {
             echo '</details>';
             continue;
         }
-        $address_count = 0;
-        foreach ($group['items'] as $entry) { $address_count += max(1, count($entry['data']['personen'])); }
-        echo '<details class="gm-street"><summary>' . esc_html($group['street']) . ' (' . $address_count . ')</summary>';
+        echo '<details class="gm-street"><summary>' . esc_html($group['street']) . ' (' . count($group['items']) . ')</summary>';
         foreach ($group['items'] as $entry) {
             $p = $entry['data'];
             echo '<details class="gm-house"><summary>' . esc_html($entry['pending'] ? $p['name'] : $p['name']) . ' (' . count($p['personen']) . ')</summary>';
